@@ -22,6 +22,75 @@
     "foreign": "외국인 이용자"
   },
   "home": {
-    "title": "오늘의 이야기"
+    "title": "오늘의 이야기",
+    "intro": "그림 한 점, 이야기 하나. 오늘은 어떤 작품을 만나 볼까요?",
+    "mixNote": "인기 작품 사이사이에 숨은 명작과 지역 미술관 작품을 섞어 보여 드려요.",
+    "readMore": "이야기 더 보기"
+  },
+  "feed": {
+    "hidden": "숨은 명작",
+    "regional": "지역 미술관",
+    "popular": "인기"
+  },
+  "era": {
+    "earlyJoseon": "조선 전기",
+    "lateJoseon": "조선 후기",
+    "modern": "근현대"
+  },
+  "artwork": {
+    "likes": "좋아요 {count}",
+    "comments": "댓글 {count}",
+    "year": "제작 연도",
+    "medium": "재료·기법",
+    "era": "시대",
+    "imageSource": "이미지 출처",
+    "copyright": "저작권",
+    "copyrightStatus": {
+      "expired": "저작권 만료",
+      "kogl": "공공누리",
+      "protected": "저작권 있음",
+      "checking": "저작권 확인 중"
+    },
+    "imageHiddenTitle": "이미지는 소장 기관에서 확인하세요",
+    "imageHiddenDesc": "이 작품은 저작권 보호 중이거나 확인 중이라 ARTVERSE에서 이미지를 보여 주지 않아요.",
+    "goInstitution": "{name} 누리집에서 보기",
+    "translationPending": "영어 번역 준비 중이에요. 한국어 원문을 보여 드려요.",
+    "storyHeading": "작품 속 이야기",
+    "swipeHint": "옆으로 넘겨 보세요",
+    "kind": {
+      "behind": "비하인드 스토리",
+      "artist": "작가 일화",
+      "making": "제작 배경",
+      "era": "당시 시대상"
+    },
+    "submittedBy": "{name}님이 소개한 작품",
+    "related": "함께 보면 좋은 작품",
+    "relatedReason": {
+      "artist": "같은 작가",
+      "tag": "같은 태그",
+      "era": "같은 시대"
+    },
+    "commentsHeading": "감상과 정보",
+    "noComments": "아직 댓글이 없어요. 첫 감상을 남겨 주세요.",
+    "sampleNotice": "작품 정보와 이야기는 확인 전 샘플이에요."
+  },
+  "source": {
+    "official": "기관 공식 정보",
+    "curated": "운영진 검수 스토리",
+    "user": "이용자 정보"
+  },
+  "visit": {
+    "title": "보러 가기",
+    "now": "지금 전시 중",
+    "upcoming": "전시 예정",
+    "ended": "전시 종료",
+    "notOnView": "지금은 전시 중이 아니에요",
+    "notOnViewDesc": "상설 전시나 다음 전시 일정은 기관 누리집에서 확인해 주세요.",
+    "period": "전시 기간",
+    "hours": "운영 시간",
+    "address": "주소",
+    "homepage": "기관 누리집",
+    "createMeetup": "함께 보러 가기 모임 만들기",
+    "openMeetups": "이 작품 모임 {count}개가 모집 중이에요"
   }
 }

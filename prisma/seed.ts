@@ -86,7 +86,7 @@ async function main() {
         // 저작권이 있거나 확인 중이면 이미지 경로 자체를 두지 않는다
         imageUrl: showImage ? `/artworks/${a.key}.svg` : null,
         imageSource: showImage
-          ? "ARTVERSE 자리 표시 이미지 (실제 작품 이미지로 교체 예정)"
+          ? "ARTVERSE 자리 표시 이미지 (교체 예정)"
           : "이미지 미게시 (저작권 보호 작품)",
         copyrightStatus: a.copyrightStatus,
         infoSource: "curated",

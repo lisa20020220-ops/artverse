@@ -22,6 +22,75 @@
     "foreign": "International user"
   },
   "home": {
-    "title": "Today's stories"
+    "title": "Today's stories",
+    "intro": "One painting, one story. What will you discover today?",
+    "mixNote": "We mix hidden gems and regional museum works in between popular pieces.",
+    "readMore": "Read the story"
+  },
+  "feed": {
+    "hidden": "Hidden gem",
+    "regional": "Regional museum",
+    "popular": "Popular"
+  },
+  "era": {
+    "earlyJoseon": "Early Joseon",
+    "lateJoseon": "Late Joseon",
+    "modern": "Modern"
+  },
+  "artwork": {
+    "likes": "{count} likes",
+    "comments": "{count} comments",
+    "year": "Year",
+    "medium": "Medium",
+    "era": "Period",
+    "imageSource": "Image source",
+    "copyright": "Copyright",
+    "copyrightStatus": {
+      "expired": "Public domain",
+      "kogl": "KOGL open license",
+      "protected": "Copyrighted",
+      "checking": "Copyright under review"
+    },
+    "imageHiddenTitle": "Please view the image at the museum",
+    "imageHiddenDesc": "This work is copyrighted or under review, so ARTVERSE does not display its image.",
+    "goInstitution": "View on {name} website",
+    "translationPending": "English translation is in progress. Showing the Korean original.",
+    "storyHeading": "Stories in the painting",
+    "swipeHint": "Swipe to read more",
+    "kind": {
+      "behind": "Behind the story",
+      "artist": "About the artist",
+      "making": "How it was made",
+      "era": "The times"
+    },
+    "submittedBy": "Introduced by {name}",
+    "related": "You might also like",
+    "relatedReason": {
+      "artist": "Same artist",
+      "tag": "Same tag",
+      "era": "Same period"
+    },
+    "commentsHeading": "Thoughts & info",
+    "noComments": "No comments yet. Be the first to share your thoughts.",
+    "sampleNotice": "Artwork details and stories are unverified samples."
+  },
+  "source": {
+    "official": "Official museum info",
+    "curated": "Curated by ARTVERSE",
+    "user": "User-contributed"
+  },
+  "visit": {
+    "title": "Plan a visit",
+    "now": "On view now",
+    "upcoming": "Coming soon",
+    "ended": "Ended",
+    "notOnView": "Not on view right now",
+    "notOnViewDesc": "Check the museum website for permanent displays or upcoming exhibitions.",
+    "period": "Dates",
+    "hours": "Hours",
+    "address": "Address",
+    "homepage": "Museum website",
+    "createMeetup": "Start a 'Go Together' meetup",
+    "openMeetups": "{count} meetups for this work are open"
   }
 }

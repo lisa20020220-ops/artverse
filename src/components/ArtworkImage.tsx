@@ -1,0 +1,55 @@
+import { useTranslations } from "next-intl";
+import { ExternalLink, ImageOff } from "lucide-react";
+import { canShowImage } from "@/lib/constants";
+import { CopyrightBadge } from "./badges";
+
+type Props = {
+  artwork: { titleKo: string; imageUrl: string | null; imageSource: string; copyrightStatus: string };
+  institution: { name: string; homepage: string };
+  /** 이미지 아래 출처·저작권 표시 (모든 작품 이미지에 표시하는 것이 원칙) */
+  caption?: boolean;
+  className?: string;
+};
+
+/**
+ * 작품 이미지 + 출처·저작권 표시.
+ * 저작권이 있거나 확인 중이면 이미지를 띄우지 않고 소장 기관 안내 카드를 보여 준다.
+ */
+export default function ArtworkImage({ artwork, institution, caption = true, className = "" }: Props) {
+  const t = useTranslations("artwork");
+  const show = canShowImage(artwork.copyrightStatus) && artwork.imageUrl;
+
+  return (
+    <figure className={className}>
+      {show ? (
+        // 로컬 파일(public/artworks/)만 사용. 원본 비율을 그대로 살리기 위해 <img> 사용
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={artwork.imageUrl!} alt={artwork.titleKo} className="block h-auto w-full bg-hanji" />
+      ) : (
+        <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-3 bg-hanji px-8 text-center">
+          <ImageOff size={28} className="text-ink-mute" strokeWidth={1.5} />
+          <p className="font-serif text-base font-semibold">{t("imageHiddenTitle")}</p>
+          <p className="text-xs leading-relaxed text-ink-mute">{t("imageHiddenDesc")}</p>
+          <a
+            href={institution.homepage}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-1 inline-flex items-center gap-1 rounded-full bg-ink px-3.5 py-1.5 text-xs font-semibold text-paper"
+          >
+            {t("goInstitution", { name: institution.name })}
+            <ExternalLink size={12} />
+          </a>
+        </div>
+      )}
+      {caption && (
+        <figcaption className="flex flex-wrap items-center gap-x-1.5 gap-y-1 px-5 pt-2 text-[11px] leading-4 text-ink-mute">
+          <span>
+            {t("imageSource")}: {artwork.imageSource}
+          </span>
+          <span aria-hidden>·</span>
+          <CopyrightBadge status={artwork.copyrightStatus} />
+        </figcaption>
+      )}
+    </figure>
+  );
+}

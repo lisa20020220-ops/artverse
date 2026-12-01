@@ -26,3 +26,10 @@ export const REPORT_TARGETS = ["artwork", "comment", "user", "meetup"] as const;
 export type ReportTarget = (typeof REPORT_TARGETS)[number];
 
 export const ERAS = ["조선 전기", "조선 후기", "근현대"] as const;
+
+/** 시대 이름(DB 값) → 메시지 키 */
+export const ERA_KEYS: Record<string, string> = {
+  "조선 전기": "earlyJoseon",
+  "조선 후기": "lateJoseon",
+  근현대: "modern",
+};
