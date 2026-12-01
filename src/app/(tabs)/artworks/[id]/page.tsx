@@ -8,6 +8,7 @@ import LikeButton from "@/components/LikeButton";
 import SaveButton from "@/components/SaveButton";
 import CommentForm from "@/components/CommentForm";
 import CommentList from "@/components/CommentList";
+import ReportButton from "@/components/ReportButton";
 import { ERA_KEYS } from "@/lib/constants";
 import { artistName, artworkTitle, institutionName } from "@/lib/localize";
 import { exhibitionState, pickExhibition } from "@/lib/exhibition";
@@ -114,6 +115,10 @@ export default async function ArtworkPage({ params }: { params: Promise<{ id: st
           <div className="ml-auto">
             <SaveButton artworkId={artwork.id} saved={!!saved} />
           </div>
+        </div>
+        {/* 잘못된 정보 신고 → 운영진 검수 화면의 신고 목록으로 */}
+        <div className="mt-2 flex justify-end">
+          <ReportButton targetType="artwork" targetId={artwork.id} reasons={["wrongInfo", "noSource", "offensive"]} />
         </div>
       </section>
 

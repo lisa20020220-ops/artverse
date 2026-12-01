@@ -40,9 +40,7 @@ export default async function MeetupPage({ params }: { params: Promise<{ id: str
         <h1 className="truncate font-serif text-base font-semibold">{t("meetup.title")}</h1>
       </header>
 
-      <Link href={`/artworks/${m.artworkId}`} className="block">
-        <ArtworkImage artwork={m.artwork} institution={{ name: instName, homepage: m.institution.homepage }} />
-      </Link>
+      <ArtworkImage artwork={m.artwork} institution={{ name: instName, homepage: m.institution.homepage }} href={`/artworks/${m.artworkId}`} />
 
       <section className="px-5 pt-5">
         <p className="text-xs font-semibold text-dan">{t("meetup.artwork")}</p>

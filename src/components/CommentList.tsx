@@ -3,6 +3,7 @@ import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { Trash2 } from "lucide-react";
 import { deleteComment } from "@/actions/artwork";
 import TranslateToggle from "./TranslateToggle";
+import ReportButton from "./ReportButton";
 import { SourceBadge } from "./badges";
 
 type C = {
@@ -56,6 +57,11 @@ export default async function CommentList({ comments, viewerId, isAdmin }: { com
                 </div>
               )}
             </div>
+            {c.author.id !== viewerId && (
+              <div className="pt-0.5">
+                <ReportButton targetType="comment" targetId={c.id} reasons={["wrongInfo", "noSource", "offensive", "spam"]} label={false} />
+              </div>
+            )}
             {(c.author.id === viewerId || isAdmin) && (
               <form action={deleteComment.bind(null, c.id)}>
                 <button className="p-1 text-ink-mute hover:text-dan" aria-label={t("delete")}>

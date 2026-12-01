@@ -51,9 +51,7 @@ export default function FeedCard({ a, slot }: { a: FeedArtwork; slot: FeedSlot }
         )}
       </div>
 
-      <Link href={`/artworks/${a.id}`} className="block">
-        <ArtworkImage artwork={a} institution={{ name: instName, homepage: a.institution.homepage }} />
-      </Link>
+      <ArtworkImage artwork={a} institution={{ name: instName, homepage: a.institution.homepage }} href={`/artworks/${a.id}`} />
 
       <div className="px-5">
         <div className="mt-3 flex items-center gap-4 text-sm text-ink-soft">
