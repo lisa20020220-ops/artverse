@@ -5,7 +5,7 @@
  */
 import { PrismaClient } from "@prisma/client";
 import { artworks, institutions, likes, saved, tags, users, type UserKey } from "./seed-data";
-import { canShowImage } from "../src/lib/constants";
+import { canShowImage, HIDDEN_IMAGE_SOURCE, PLACEHOLDER_IMAGE_SOURCE } from "../src/lib/constants";
 
 const db = new PrismaClient();
 
@@ -82,13 +82,13 @@ async function main() {
         artist: a.artist,
         artistEn: a.artistEn,
         year: a.year,
+        yearEn: a.yearEn,
         medium: a.medium,
+        mediumEn: a.mediumEn,
         era: a.era,
         // 저작권이 있거나 확인 중이면 이미지 경로 자체를 두지 않는다
-        imageUrl: showImage ? `/artworks/${a.key}.svg` : null,
-        imageSource: showImage
-          ? "ARTVERSE 자리 표시 이미지 (교체 예정)"
-          : "이미지 미게시 (저작권 보호 작품)",
+        imageUrl: showImage ? `/artworks/${a.image?.file ?? `${a.key}.svg`}` : null,
+        imageSource: showImage ? (a.image?.source ?? PLACEHOLDER_IMAGE_SOURCE) : HIDDEN_IMAGE_SOURCE,
         copyrightStatus: a.copyrightStatus,
         infoSource: "curated",
         origin: "staff",

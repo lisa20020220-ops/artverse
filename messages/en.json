@@ -4,7 +4,6 @@
     "slogan": "Know the story, and you'll want to see it in person",
     "sample": "Sample",
     "loading": "Loading…",
-    "comingSoon": "This screen will be built in a later step.",
     "back": "Back",
     "logout": "Log out"
   },
@@ -25,7 +24,8 @@
     "title": "Today's stories",
     "intro": "One painting, one story. What will you discover today?",
     "mixNote": "We mix hidden gems and regional museum works in between popular pieces.",
-    "readMore": "Read the story"
+    "readMore": "Read the story",
+    "koreanOnly": "Story in Korean"
   },
   "feed": {
     "hidden": "Hidden gem",
@@ -75,7 +75,9 @@
     "sampleNotice": "Artwork details and stories are unverified samples.",
     "like": "Like",
     "save": "Want to see",
-    "saved": "Saved"
+    "saved": "Saved",
+    "placeholderSource": "ARTVERSE placeholder image (to be replaced)",
+    "hiddenSource": "Image not shown (copyrighted work)"
   },
   "source": {
     "official": "Official museum info",
@@ -373,5 +375,10 @@
     "reopen": "Reopen",
     "goTarget": "View target",
     "deleted": "Deleted target"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "desc": "It may have moved or been deleted.",
+    "home": "Go home"
   }
 }

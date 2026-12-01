@@ -25,6 +25,10 @@ export type SubmissionStatus = (typeof SUBMISSION_STATUSES)[number];
 export const REPORT_TARGETS = ["artwork", "comment", "user", "meetup"] as const;
 export type ReportTarget = (typeof REPORT_TARGETS)[number];
 
+/** 시드가 넣는 이미지 출처 문구. 화면에서는 언어에 맞게 바꿔 보여 준다 */
+export const PLACEHOLDER_IMAGE_SOURCE = "ARTVERSE 자리 표시 이미지 (교체 예정)";
+export const HIDDEN_IMAGE_SOURCE = "이미지 미게시 (저작권 보호 작품)";
+
 export const ERAS = ["조선 전기", "조선 후기", "근현대"] as const;
 
 /** 시대 이름(DB 값) → 메시지 키 */

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { ExternalLink, ImageOff } from "lucide-react";
-import { canShowImage } from "@/lib/constants";
+import { canShowImage, HIDDEN_IMAGE_SOURCE, PLACEHOLDER_IMAGE_SOURCE } from "@/lib/constants";
 import { CopyrightBadge } from "./badges";
 
 type Props = {
@@ -21,6 +21,12 @@ type Props = {
 export default function ArtworkImage({ artwork, institution, caption = true, className = "", href }: Props) {
   const t = useTranslations("artwork");
   const show = canShowImage(artwork.copyrightStatus) && artwork.imageUrl;
+  const sourceText =
+    artwork.imageSource === PLACEHOLDER_IMAGE_SOURCE
+      ? t("placeholderSource")
+      : artwork.imageSource === HIDDEN_IMAGE_SOURCE
+        ? t("hiddenSource")
+        : artwork.imageSource;
 
   return (
     <figure className={className}>
@@ -56,7 +62,7 @@ export default function ArtworkImage({ artwork, institution, caption = true, cla
       {caption && (
         <figcaption className="flex flex-wrap items-center gap-x-1.5 gap-y-1 px-5 pt-2 text-[11px] leading-4 text-ink-mute">
           <span>
-            {t("imageSource")}: {artwork.imageSource}
+            {t("imageSource")}: {sourceText}
           </span>
           <span aria-hidden>·</span>
           <CopyrightBadge status={artwork.copyrightStatus} />

@@ -10,7 +10,7 @@ import CommentForm from "@/components/CommentForm";
 import CommentList from "@/components/CommentList";
 import ReportButton from "@/components/ReportButton";
 import { ERA_KEYS } from "@/lib/constants";
-import { artistName, artworkTitle, institutionName } from "@/lib/localize";
+import { artistName, artworkTitle, institutionName, pick } from "@/lib/localize";
 import { exhibitionState, pickExhibition } from "@/lib/exhibition";
 import { findRelated } from "@/lib/related";
 import ArtworkImage from "@/components/ArtworkImage";
@@ -85,11 +85,11 @@ export default async function ArtworkPage({ params }: { params: Promise<{ id: st
         <dl className="mt-5 grid grid-cols-3 gap-2 rounded-2xl bg-hanji/60 p-3.5 text-[13px]">
           <div>
             <dt className="text-[11px] text-ink-mute">{t("artwork.year")}</dt>
-            <dd className="mt-0.5 font-medium">{artwork.year}</dd>
+            <dd className="mt-0.5 font-medium">{pick(artwork.year, artwork.yearEn, locale)}</dd>
           </div>
           <div>
             <dt className="text-[11px] text-ink-mute">{t("artwork.medium")}</dt>
-            <dd className="mt-0.5 font-medium">{artwork.medium}</dd>
+            <dd className="mt-0.5 font-medium">{pick(artwork.medium, artwork.mediumEn, locale)}</dd>
           </div>
           <div>
             <dt className="text-[11px] text-ink-mute">{t("artwork.era")}</dt>
@@ -148,7 +148,12 @@ export default async function ArtworkPage({ params }: { params: Promise<{ id: st
       <div className="pt-10">
         <VisitInfoBox
           artworkId={artwork.id}
-          institution={{ ...artwork.institution, name: instName }}
+          institution={{
+            ...artwork.institution,
+            name: instName,
+            address: pick(artwork.institution.address, artwork.institution.addressEn, locale),
+            hours: pick(artwork.institution.hours, artwork.institution.hoursEn, locale),
+          }}
           exhibition={
             ex
               ? {

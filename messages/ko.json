@@ -4,7 +4,6 @@
     "slogan": "그림 속 이야기를 알면, 직접 보고 싶어진다",
     "sample": "샘플",
     "loading": "불러오는 중…",
-    "comingSoon": "다음 단계에서 만들어질 화면이에요.",
     "back": "뒤로",
     "logout": "로그아웃"
   },
@@ -25,7 +24,8 @@
     "title": "오늘의 이야기",
     "intro": "그림 한 점, 이야기 하나. 오늘은 어떤 작품을 만나 볼까요?",
     "mixNote": "인기 작품 사이사이에 숨은 명작과 지역 미술관 작품을 섞어 보여 드려요.",
-    "readMore": "이야기 더 보기"
+    "readMore": "이야기 더 보기",
+    "koreanOnly": "한국어 이야기"
   },
   "feed": {
     "hidden": "숨은 명작",
@@ -75,7 +75,9 @@
     "sampleNotice": "작품 정보와 이야기는 확인 전 샘플이에요.",
     "like": "좋아요",
     "save": "보고 싶어요",
-    "saved": "저장됨"
+    "saved": "저장됨",
+    "placeholderSource": "ARTVERSE 자리 표시 이미지 (교체 예정)",
+    "hiddenSource": "이미지 미게시 (저작권 보호 작품)"
   },
   "source": {
     "official": "기관 공식 정보",
@@ -373,5 +375,10 @@
     "reopen": "다시 열기",
     "goTarget": "대상 보기",
     "deleted": "삭제된 대상"
+  },
+  "notFound": {
+    "title": "찾는 화면이 없어요",
+    "desc": "주소가 바뀌었거나 삭제된 내용일 수 있어요.",
+    "home": "홈으로 가기"
   }
 }

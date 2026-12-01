@@ -18,6 +18,11 @@ export function institutionName(i: { nameKo: string; nameEn: string | null }, lo
   return locale === "en" && i.nameEn ? i.nameEn : i.nameKo;
 }
 
+/** 영어 값이 있으면 영어, 없으면 한국어 (작품 연도·재료, 기관 주소·운영 시간 등) */
+export function pick(ko: string, en: string | null | undefined, locale: Locale | string) {
+  return locale === "en" && en ? en : ko;
+}
+
 /** 스토리 본문의 첫 문장 (피드 미리보기용) */
 export function firstSentence(text: string) {
   const m = text.match(/^.+?[.!?。](\s|$)/);

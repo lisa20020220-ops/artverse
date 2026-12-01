@@ -11,7 +11,7 @@ export type MeetupCardData = {
   description: string;
   hostId: string;
   artwork: { titleKo: string; titleEn: string | null; imageUrl: string | null; copyrightStatus: string };
-  institution: { nameKo: string; nameEn: string | null; region: string };
+  institution: { nameKo: string; nameEn: string | null };
   participants: { user: { id: string; avatar: string; nickname: string } }[];
 };
 

@@ -5,7 +5,7 @@ import LikeButton from "./LikeButton";
 import ArtworkImage from "./ArtworkImage";
 import { SampleTag } from "./badges";
 import type { FeedSlot } from "@/lib/feed";
-import { artistName, artworkTitle, firstSentence, institutionName } from "@/lib/localize";
+import { artistName, artworkTitle, firstSentence, institutionName, pick } from "@/lib/localize";
 
 export type FeedArtwork = {
   id: string;
@@ -14,15 +14,16 @@ export type FeedArtwork = {
   artist: string;
   artistEn: string | null;
   year: string;
+  yearEn: string | null;
   imageUrl: string | null;
   imageSource: string;
   copyrightStatus: string;
   isSample: boolean;
-  institution: { nameKo: string; nameEn: string | null; region: string; homepage: string };
+  institution: { nameKo: string; nameEn: string | null; region: string; regionEn: string | null; homepage: string };
   likeCount: number;
   commentCount: number;
   liked: boolean;
-  preview: { title: string; body: string } | null;
+  preview: { title: string; body: string; fallback: boolean } | null;
 };
 
 export default function FeedCard({ a, slot }: { a: FeedArtwork; slot: FeedSlot }) {
@@ -37,7 +38,7 @@ export default function FeedCard({ a, slot }: { a: FeedArtwork; slot: FeedSlot }
         <div className="flex items-center gap-1.5 text-xs text-ink-soft">
           <MapPin size={13} className="text-ink-mute" />
           <span className="font-medium">{instName}</span>
-          <span className="text-ink-mute">· {a.institution.region}</span>
+          <span className="text-ink-mute">· {pick(a.institution.region, a.institution.regionEn, locale)}</span>
         </div>
         {slot === "hidden" && (
           <span className="inline-flex items-center gap-1 rounded-full bg-ink px-2 py-0.5 text-[10px] font-semibold text-paper">
@@ -67,11 +68,12 @@ export default function FeedCard({ a, slot }: { a: FeedArtwork; slot: FeedSlot }
             {a.isSample && <SampleTag />}
           </h2>
           <p className="mt-1 text-[13px] text-ink-mute">
-            {artistName(a, locale)} · {a.year}
+            {artistName(a, locale)} · {pick(a.year, a.yearEn, locale)}
           </p>
 
           {a.preview && (
             <div className="mt-3 border-l-2 border-dan/70 pl-3">
+              {a.preview.fallback && <p className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-src-official">{t("home.koreanOnly")}</p>}
               <p className="text-[13px] font-semibold text-ink">{a.preview.title}</p>
               <p className="mt-1 line-clamp-2 text-[14px] leading-6 text-ink-soft">{firstSentence(a.preview.body)}</p>
             </div>

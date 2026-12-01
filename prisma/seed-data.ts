@@ -20,6 +20,9 @@ export const institutions = [
     hours: "10:00–18:00 (수·토 21:00까지), 1월 1일·설날·추석 휴관",
     homepage: "https://www.museum.go.kr",
     region: "서울",
+    regionEn: "Seoul",
+    addressEn: "137 Seobinggo-ro, Yongsan-gu, Seoul",
+    hoursEn: "10:00–18:00 (until 21:00 Wed & Sat). Closed Jan 1, Seollal, Chuseok",
     isRegional: false,
   },
   {
@@ -32,6 +35,9 @@ export const institutions = [
     hours: "10:00–18:00, 월요일 휴관 (전시 기간에만 개방)",
     homepage: "https://kansong.org",
     region: "서울",
+    regionEn: "Seoul",
+    addressEn: "102-11 Seongbuk-ro, Seongbuk-gu, Seoul",
+    hoursEn: "10:00–18:00, closed Mondays (open only during exhibitions)",
     isRegional: false,
   },
   {
@@ -44,6 +50,9 @@ export const institutions = [
     hours: "10:00–18:00 (수·토 21:00까지), 1월 1일·설날·추석 휴관",
     homepage: "https://www.mmca.go.kr",
     region: "서울",
+    regionEn: "Seoul",
+    addressEn: "30 Samcheong-ro, Jongno-gu, Seoul",
+    hoursEn: "10:00–18:00 (until 21:00 Wed & Sat). Closed Jan 1, Seollal, Chuseok",
     isRegional: false,
   },
   {
@@ -56,6 +65,9 @@ export const institutions = [
     hours: "10:00–18:00, 1월 1일·설날·추석 휴관",
     homepage: "https://gwangju.museum.go.kr",
     region: "광주",
+    regionEn: "Gwangju",
+    addressEn: "110 Haseo-ro, Buk-gu, Gwangju",
+    hoursEn: "10:00–18:00. Closed Jan 1, Seollal, Chuseok",
     isRegional: true,
   },
   {
@@ -68,6 +80,9 @@ export const institutions = [
     hours: "10:00–18:00, 1월 1일·설날·추석 휴관",
     homepage: "https://jeonju.museum.go.kr",
     region: "전주",
+    regionEn: "Jeonju",
+    addressEn: "249 Ssukgogae-ro, Wansan-gu, Jeonju",
+    hoursEn: "10:00–18:00. Closed Jan 1, Seollal, Chuseok",
     isRegional: true,
   },
 ] as const;
@@ -100,13 +115,21 @@ export type SeedArtwork = {
   artist: string;
   artistEn?: string;
   year: string;
+  yearEn?: string;
   medium: string;
+  mediumEn?: string;
   era: "조선 전기" | "조선 후기" | "근현대";
   institution: InstitutionKey;
   copyrightStatus: "expired" | "kogl" | "protected" | "checking";
   tags: string[];
   /** 자리 표시 이미지 설정 */
   placeholder: { bg: string; fg: string; w: number; h: number };
+  /**
+   * 실제 이미지로 교체할 때 채운다. 예:
+   *   image: { file: "wolha.jpg", source: "간송미술관 제공 (공공누리 제1유형)" },
+   * 파일은 public/artworks/ 에 넣는다. 비워 두면 자리 표시 이미지(<key>.svg)를 쓴다.
+   */
+  image?: { file: string; source: string };
   storyKo: Card[];
   storyEn?: Card[];
 };
@@ -120,6 +143,8 @@ export const artworks: SeedArtwork[] = [
     artistEn: "Shin Yun-bok",
     year: "18세기 말~19세기 초",
     medium: "종이에 수묵 채색",
+    yearEn: "Late 18th–early 19th century",
+    mediumEn: "Ink and color on paper",
     era: "조선 후기",
     institution: "kansong",
     copyrightStatus: "expired",
@@ -146,6 +171,8 @@ export const artworks: SeedArtwork[] = [
     artistEn: "Kim Hong-do",
     year: "18세기 후반",
     medium: "종이에 수묵 담채",
+    yearEn: "Late 18th century",
+    mediumEn: "Ink and light color on paper",
     era: "조선 후기",
     institution: "nmk",
     copyrightStatus: "expired",
@@ -172,6 +199,8 @@ export const artworks: SeedArtwork[] = [
     artistEn: "Kim Hong-do",
     year: "18세기 후반",
     medium: "종이에 수묵 담채",
+    yearEn: "Late 18th century",
+    mediumEn: "Ink and light color on paper",
     era: "조선 후기",
     institution: "nmk",
     copyrightStatus: "expired",
@@ -192,6 +221,8 @@ export const artworks: SeedArtwork[] = [
     artistEn: "Jeong Seon",
     year: "1751년",
     medium: "종이에 수묵",
+    yearEn: "1751",
+    mediumEn: "Ink on paper",
     era: "조선 후기",
     institution: "nmk",
     copyrightStatus: "expired",
@@ -218,6 +249,8 @@ export const artworks: SeedArtwork[] = [
     artistEn: "Kim Jeong-hui",
     year: "1844년",
     medium: "종이에 수묵",
+    yearEn: "1844",
+    mediumEn: "Ink on paper",
     era: "조선 후기",
     institution: "nmk",
     copyrightStatus: "expired",
@@ -244,6 +277,8 @@ export const artworks: SeedArtwork[] = [
     artistEn: "Shin Yun-bok",
     year: "18세기 말~19세기 초",
     medium: "비단에 채색",
+    yearEn: "Late 18th–early 19th century",
+    mediumEn: "Color on silk",
     era: "조선 후기",
     institution: "kansong",
     copyrightStatus: "expired",
@@ -264,6 +299,8 @@ export const artworks: SeedArtwork[] = [
     artistEn: "Attributed to Sin Saimdang",
     year: "16세기",
     medium: "종이에 채색",
+    yearEn: "16th century",
+    mediumEn: "Color on paper",
     era: "조선 전기",
     institution: "nmk",
     copyrightStatus: "expired",
@@ -284,6 +321,8 @@ export const artworks: SeedArtwork[] = [
     artistEn: "Heo Ryeon",
     year: "19세기",
     medium: "종이에 수묵 담채",
+    yearEn: "19th century",
+    mediumEn: "Ink and light color on paper",
     era: "조선 후기",
     institution: "gwangju",
     copyrightStatus: "expired",
@@ -304,6 +343,8 @@ export const artworks: SeedArtwork[] = [
     artistEn: "Unknown",
     year: "19세기",
     medium: "종이에 채색",
+    yearEn: "19th century",
+    mediumEn: "Color on paper",
     era: "조선 후기",
     institution: "jeonju",
     copyrightStatus: "expired",
@@ -324,6 +365,8 @@ export const artworks: SeedArtwork[] = [
     artistEn: "Lee Jung-seob",
     year: "1950년대",
     medium: "종이에 유채",
+    yearEn: "1950s",
+    mediumEn: "Oil on paper",
     era: "근현대",
     institution: "mmca",
     copyrightStatus: "protected",

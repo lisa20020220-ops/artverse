@@ -4,7 +4,7 @@ import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { CalendarDays, MapPin, Clock, ExternalLink, Crown, ChevronRight } from "lucide-react";
 import { db } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
-import { artistName, artworkTitle, institutionName } from "@/lib/localize";
+import { artistName, artworkTitle, institutionName, pick } from "@/lib/localize";
 import { joinMeetup, leaveMeetup } from "@/actions/meetup";
 import ArtworkImage from "@/components/ArtworkImage";
 import BackButton from "@/components/BackButton";
@@ -64,7 +64,7 @@ export default async function MeetupPage({ params }: { params: Promise<{ id: str
               <p className="text-[11px] text-ink-mute">{t("meetup.place")}</p>
               <p className="font-semibold">{instName}</p>
               <p className="mt-0.5 flex items-center gap-1.5 text-xs text-ink-soft">
-                {m.institution.address} {m.institution.isSample && <SampleTag />}
+                {pick(m.institution.address, m.institution.addressEn, locale)} {m.institution.isSample && <SampleTag />}
               </p>
             </div>
           </div>
@@ -73,7 +73,7 @@ export default async function MeetupPage({ params }: { params: Promise<{ id: str
             <div>
               <p className="text-[11px] text-ink-mute">{t("visit.hours")}</p>
               <p className="flex items-start gap-1.5 text-xs text-ink-soft">
-                {m.institution.hours} {m.institution.isSample && <SampleTag />}
+                {pick(m.institution.hours, m.institution.hoursEn, locale)} {m.institution.isSample && <SampleTag />}
               </p>
               <a href={m.institution.homepage} target="_blank" rel="noreferrer" className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-src-official">
                 {t("visit.homepage")} <ExternalLink size={11} />

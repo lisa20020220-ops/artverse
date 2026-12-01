@@ -42,11 +42,14 @@ model Institution {
   nameKo     String
   nameEn     String?
   address    String
+  addressEn  String?
   lat        Float
   lng        Float
   hours      String
+  hoursEn    String?
   homepage   String
   region     String // 서울, 부산 등
+  regionEn   String?
   isRegional Boolean @default(false) // 지역 미술관 여부 (피드 섞기에 사용)
   isSample   Boolean @default(true) // 주소·운영 시간이 샘플 값인지
 
@@ -62,7 +65,9 @@ model Artwork {
   artist          String
   artistEn        String?
   year            String // "18세기 후반"처럼 범위로 적는 경우가 많아 문자열
+  yearEn          String?
   medium          String
+  mediumEn        String?
   era             String // 조선 전기 | 조선 후기 | 근대 ...
   imageUrl        String? // public/artworks/ 아래 파일만 사용
   imageSource     String // 이미지 출처 표기

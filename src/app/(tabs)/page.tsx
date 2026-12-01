@@ -28,7 +28,7 @@ export default async function HomePage() {
       likeCount: a._count.likes,
       commentCount: a._count.comments,
       liked: a.likes.length > 0,
-      preview: card ? { title: card.title, body: card.body } : null,
+      preview: card ? { title: card.title, body: card.body, fallback: story!.locale !== locale } : null,
       isRegional: a.institution.isRegional,
     };
     return feed;
