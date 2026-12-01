@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { db } from "@/lib/db";
+import { requireUser } from "@/lib/auth";
 import { mixFeed } from "@/lib/feed";
 import FeedCard, { type FeedArtwork } from "@/components/FeedCard";
 
@@ -7,11 +8,13 @@ import FeedCard, { type FeedArtwork } from "@/components/FeedCard";
 export default async function HomePage() {
   const t = await getTranslations();
   const locale = await getLocale();
+  const user = await requireUser();
 
   const artworks = await db.artwork.findMany({
     include: {
       institution: true,
       _count: { select: { likes: true, comments: true } },
+      likes: { where: { userId: user.id }, select: { userId: true } },
       stories: { include: { cards: { orderBy: { order: "asc" }, take: 1 } } },
     },
   });
@@ -24,6 +27,7 @@ export default async function HomePage() {
       ...a,
       likeCount: a._count.likes,
       commentCount: a._count.comments,
+      liked: a.likes.length > 0,
       preview: card ? { title: card.title, body: card.body } : null,
       isRegional: a.institution.isRegional,
     };

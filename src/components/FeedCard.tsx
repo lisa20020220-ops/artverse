@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-import { Heart, MessageCircle, MapPin, Sparkles, ChevronRight } from "lucide-react";
+import { MessageCircle, MapPin, Sparkles, ChevronRight } from "lucide-react";
+import LikeButton from "./LikeButton";
 import ArtworkImage from "./ArtworkImage";
 import { SampleTag } from "./badges";
 import type { FeedSlot } from "@/lib/feed";
@@ -20,6 +21,7 @@ export type FeedArtwork = {
   institution: { nameKo: string; nameEn: string | null; region: string; homepage: string };
   likeCount: number;
   commentCount: number;
+  liked: boolean;
   preview: { title: string; body: string } | null;
 };
 
@@ -55,12 +57,10 @@ export default function FeedCard({ a, slot }: { a: FeedArtwork; slot: FeedSlot }
 
       <div className="px-5">
         <div className="mt-3 flex items-center gap-4 text-sm text-ink-soft">
-          <span className="inline-flex items-center gap-1">
-            <Heart size={18} strokeWidth={1.8} /> {a.likeCount}
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <MessageCircle size={18} strokeWidth={1.8} /> {a.commentCount}
-          </span>
+          <LikeButton artworkId={a.id} liked={a.liked} count={a.likeCount} />
+          <Link href={`/artworks/${a.id}#comments`} className="inline-flex items-center gap-1.5">
+            <MessageCircle size={20} strokeWidth={1.8} /> {a.commentCount}
+          </Link>
         </div>
 
         <Link href={`/artworks/${a.id}`} className="mt-3 block">

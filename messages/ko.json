@@ -72,7 +72,10 @@
     },
     "commentsHeading": "감상과 정보",
     "noComments": "아직 댓글이 없어요. 첫 감상을 남겨 주세요.",
-    "sampleNotice": "작품 정보와 이야기는 확인 전 샘플이에요."
+    "sampleNotice": "작품 정보와 이야기는 확인 전 샘플이에요.",
+    "like": "좋아요",
+    "save": "보고 싶어요",
+    "saved": "저장됨"
   },
   "source": {
     "official": "기관 공식 정보",
@@ -92,5 +95,26 @@
     "homepage": "기관 누리집",
     "createMeetup": "함께 보러 가기 모임 만들기",
     "openMeetups": "이 작품 모임 {count}개가 모집 중이에요"
+  },
+  "comment": {
+    "impression": "감상",
+    "info": "정보",
+    "placeholderImpression": "이 작품을 보고 어떤 느낌이 들었나요?",
+    "placeholderInfo": "알고 있는 정보를 나눠 주세요",
+    "sourceLabel": "출처",
+    "sourcePlaceholder": "예: 국립중앙박물관 누리집, 전시 도록 이름",
+    "sourceHelp": "정보 댓글은 출처를 꼭 적어 주세요. 출처가 있으면 다른 사람이 믿고 볼 수 있어요.",
+    "submit": "남기기",
+    "submitting": "올리는 중…",
+    "translate": "번역 보기",
+    "original": "원문 보기",
+    "delete": "삭제",
+    "source": "출처: {source}",
+    "error": {
+      "empty": "내용을 입력해 주세요.",
+      "sourceRequired": "정보 댓글은 출처를 꼭 적어야 해요.",
+      "tooLong": "500자 이내로 적어 주세요."
+    },
+    "kindHelp": "감상은 느낌을, 정보는 사실을 나눠요"
   }
 }

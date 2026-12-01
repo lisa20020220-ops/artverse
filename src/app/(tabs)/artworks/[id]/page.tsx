@@ -1,9 +1,13 @@
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
-import { getFormatter, getLocale, getTranslations } from "next-intl/server";
-import { Heart, Languages, MessageCircle } from "lucide-react";
+import { getLocale, getTranslations } from "next-intl/server";
+import { Languages, MessageCircle } from "lucide-react";
 import { db } from "@/lib/db";
+import { requireUser } from "@/lib/auth";
+import LikeButton from "@/components/LikeButton";
+import SaveButton from "@/components/SaveButton";
+import CommentForm from "@/components/CommentForm";
+import CommentList from "@/components/CommentList";
 import { ERA_KEYS } from "@/lib/constants";
 import { artistName, artworkTitle, institutionName } from "@/lib/localize";
 import { exhibitionState, pickExhibition } from "@/lib/exhibition";
@@ -20,7 +24,7 @@ export default async function ArtworkPage({ params }: { params: Promise<{ id: st
   const { id } = await params;
   const t = await getTranslations();
   const locale = await getLocale();
-  const format = await getFormatter();
+  const user = await requireUser();
 
   const artwork = await db.artwork.findUnique({
     where: { id },
@@ -37,6 +41,10 @@ export default async function ArtworkPage({ params }: { params: Promise<{ id: st
   if (!artwork) notFound();
 
   const now = new Date();
+  const [liked, saved] = await Promise.all([
+    db.like.findUnique({ where: { userId_artworkId: { userId: user.id, artworkId: id } } }),
+    db.savedArtwork.findUnique({ where: { userId_artworkId: { userId: user.id, artworkId: id } } }),
+  ]);
   const openMeetups = await db.meetup.count({ where: { artworkId: id, date: { gte: now } } });
   const all = await db.artwork.findMany({ include: { tags: { include: { tag: true } } } });
   const related = findRelated(artwork, all);
@@ -98,14 +106,14 @@ export default async function ArtworkPage({ params }: { params: Promise<{ id: st
           ))}
         </ul>
 
-        {/* 좋아요·저장·신고 버튼은 3단계에서 연결 */}
-        <div className="mt-5 flex items-center gap-4 border-y border-line py-3 text-sm text-ink-soft">
-          <span className="inline-flex items-center gap-1.5">
-            <Heart size={20} strokeWidth={1.8} /> {artwork._count.likes}
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <MessageCircle size={20} strokeWidth={1.8} /> {artwork._count.comments}
-          </span>
+        <div className="mt-5 flex items-center gap-5 border-y border-line py-3">
+          <LikeButton artworkId={artwork.id} liked={!!liked} count={artwork._count.likes} size={22} />
+          <a href="#comments" className="inline-flex items-center gap-1.5 text-sm text-ink-soft">
+            <MessageCircle size={22} strokeWidth={1.8} /> {artwork._count.comments}
+          </a>
+          <div className="ml-auto">
+            <SaveButton artworkId={artwork.id} saved={!!saved} />
+          </div>
         </div>
       </section>
 
@@ -156,28 +164,16 @@ export default async function ArtworkPage({ params }: { params: Promise<{ id: st
         <RelatedArtworks items={related} />
       </div>
 
-      {/* 댓글 (작성·번역 보기는 3단계에서 연결) */}
-      <section className="px-5 pb-10 pt-10">
-        <h2 className="font-serif text-lg font-semibold">
+      {/* 댓글: 감상 / 정보(출처 필수), 다른 언어 댓글은 번역 보기 */}
+      <section id="comments" className="scroll-mt-16 px-5 pb-10 pt-10">
+        <h2 className="mb-3 font-serif text-lg font-semibold">
           {t("artwork.commentsHeading")} <span className="text-sm font-normal text-ink-mute">{artwork._count.comments}</span>
         </h2>
+        <CommentForm artworkId={artwork.id} avatar={user.avatar} />
         {artwork.comments.length === 0 ? (
-          <p className="mt-4 text-sm text-ink-mute">{t("artwork.noComments")}</p>
+          <p className="mt-6 text-sm text-ink-mute">{t("artwork.noComments")}</p>
         ) : (
-          <ul className="mt-4 space-y-5">
-            {artwork.comments.map((c) => (
-              <li key={c.id} className="flex gap-3">
-                <Image src={c.author.avatar} alt="" width={34} height={34} className="h-[34px] w-[34px] rounded-full" />
-                <div className="min-w-0 flex-1">
-                  <p className="text-[13px]">
-                    <span className="font-semibold">{c.author.nickname}</span>
-                    <span className="ml-1.5 text-[11px] text-ink-mute">{format.relativeTime(c.createdAt, now)}</span>
-                  </p>
-                  <p className="mt-0.5 text-[14px] leading-6">{c.body}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <CommentList comments={artwork.comments} viewerId={user.id} isAdmin={user.role === "admin"} />
         )}
       </section>
     </article>

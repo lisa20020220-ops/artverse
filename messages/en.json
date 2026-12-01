@@ -72,7 +72,10 @@
     },
     "commentsHeading": "Thoughts & info",
     "noComments": "No comments yet. Be the first to share your thoughts.",
-    "sampleNotice": "Artwork details and stories are unverified samples."
+    "sampleNotice": "Artwork details and stories are unverified samples.",
+    "like": "Like",
+    "save": "Want to see",
+    "saved": "Saved"
   },
   "source": {
     "official": "Official museum info",
@@ -92,5 +95,26 @@
     "homepage": "Museum website",
     "createMeetup": "Start a 'Go Together' meetup",
     "openMeetups": "{count} meetups for this work are open"
+  },
+  "comment": {
+    "impression": "Thoughts",
+    "info": "Info",
+    "placeholderImpression": "How did this work make you feel?",
+    "placeholderInfo": "Share what you know",
+    "sourceLabel": "Source",
+    "sourcePlaceholder": "e.g. museum website, exhibition catalog",
+    "sourceHelp": "Info comments need a source so others can trust them.",
+    "submit": "Post",
+    "submitting": "Posting…",
+    "translate": "See translation",
+    "original": "See original",
+    "delete": "Delete",
+    "source": "Source: {source}",
+    "error": {
+      "empty": "Please write something.",
+      "sourceRequired": "Info comments must include a source.",
+      "tooLong": "Please keep it under 500 characters."
+    },
+    "kindHelp": "Thoughts share feelings, Info shares facts"
   }
 }
