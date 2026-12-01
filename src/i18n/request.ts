@@ -10,6 +10,8 @@ export default getRequestConfig(async () => {
   const locale: Locale = LOCALES.includes(value as Locale) ? (value as Locale) : "ko";
   return {
     locale,
+    // 모임·전시 시간은 한국 시간으로 보여 준다 (서비스 지역이 한국)
+    timeZone: "Asia/Seoul",
     messages: (await import(`../../messages/${locale}.json`)).default,
   };
 });

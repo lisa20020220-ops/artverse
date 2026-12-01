@@ -9,7 +9,8 @@ import { canShowImage } from "../src/lib/constants";
 
 const db = new PrismaClient();
 
-const d = (s: string) => new Date(s);
+// 시드의 날짜·시간은 모두 한국 시간(KST) 기준으로 적는다
+const d = (s: string) => new Date(s.includes("T") ? `${s}+09:00` : `${s}T00:00:00+09:00`);
 
 async function reset() {
   // 자식 테이블부터 순서대로 비운다
