@@ -116,5 +116,20 @@
       "tooLong": "500자 이내로 적어 주세요."
     },
     "kindHelp": "감상은 느낌을, 정보는 사실을 나눠요"
+  },
+  "explore": {
+    "placeholder": "작품명, 작가, 태그로 검색",
+    "search": "검색",
+    "era": "시대",
+    "artist": "작가",
+    "institution": "소장 기관",
+    "all": "전체",
+    "onView": "지금 전시 중",
+    "reset": "초기화",
+    "results": "작품 {count}점",
+    "empty": "조건에 맞는 작품이 없어요.",
+    "emptyHint": "검색어를 줄이거나 필터를 초기화해 보세요.",
+    "tags": "태그로 둘러보기",
+    "onViewBadge": "전시 중"
   }
 }

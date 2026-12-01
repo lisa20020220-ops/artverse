@@ -116,5 +116,20 @@
       "tooLong": "Please keep it under 500 characters."
     },
     "kindHelp": "Thoughts share feelings, Info shares facts"
+  },
+  "explore": {
+    "placeholder": "Search by title, artist, or tag",
+    "search": "Search",
+    "era": "Period",
+    "artist": "Artist",
+    "institution": "Museum",
+    "all": "All",
+    "onView": "On view now",
+    "reset": "Reset",
+    "results": "{count} works",
+    "empty": "No works match your filters.",
+    "emptyHint": "Try a shorter keyword or reset the filters.",
+    "tags": "Browse by tag",
+    "onViewBadge": "On view"
   }
 }
