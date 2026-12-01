@@ -1,0 +1,27 @@
+{
+  "common": {
+    "appName": "ARTVERSE",
+    "slogan": "그림 속 이야기를 알면, 직접 보고 싶어진다",
+    "sample": "샘플",
+    "loading": "불러오는 중…",
+    "comingSoon": "다음 단계에서 만들어질 화면이에요.",
+    "back": "뒤로",
+    "logout": "로그아웃"
+  },
+  "nav": {
+    "home": "홈",
+    "explore": "탐색",
+    "meetups": "함께 보기",
+    "messages": "메시지",
+    "me": "내 정보"
+  },
+  "login": {
+    "title": "누구로 둘러볼까요?",
+    "desc": "시연용 계정이에요. 하나를 고르면 바로 로그인돼요.",
+    "admin": "운영진",
+    "foreign": "외국인 이용자"
+  },
+  "home": {
+    "title": "오늘의 이야기"
+  }
+}

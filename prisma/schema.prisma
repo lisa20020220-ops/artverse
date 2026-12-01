@@ -1,0 +1,285 @@
+// ARTVERSE 데이터 모델
+// SQLite는 enum을 쓰지 않고 문자열로 저장한다. 허용 값은 src/lib/constants.ts 의 타입으로 제한한다.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id         String   @id @default(cuid())
+  nickname   String
+  avatar     String // public/avatars/ 아래 파일 경로
+  locale     String   @default("ko") // ko | en
+  bio        String   @default("")
+  badge      String? // 예: 시민 큐레이터
+  role       String   @default("user") // user | admin
+  createdAt  DateTime @default(now())
+
+  likes               Like[]
+  saved               SavedArtwork[]
+  comments            Comment[]
+  storiesWritten      Story[]
+  sentRequests        Friendship[]        @relation("FriendRequester")
+  receivedRequests    Friendship[]        @relation("FriendAddressee")
+  sentMessages        Message[]           @relation("MessageSender")
+  receivedMessages    Message[]           @relation("MessageReceiver")
+  hostedMeetups       Meetup[]
+  meetupParticipation MeetupParticipant[]
+  submissions         ArtworkSubmission[]
+  reports             Report[]
+  blocks              Block[]             @relation("Blocker")
+  blockedBy           Block[]             @relation("Blocked")
+  submittedArtworks   Artwork[]           @relation("ArtworkSubmitter")
+}
+
+model Institution {
+  id         String  @id @default(cuid())
+  nameKo     String
+  nameEn     String?
+  address    String
+  lat        Float
+  lng        Float
+  hours      String
+  homepage   String
+  region     String // 서울, 부산 등
+  isRegional Boolean @default(false) // 지역 미술관 여부 (피드 섞기에 사용)
+  isSample   Boolean @default(true) // 주소·운영 시간이 샘플 값인지
+
+  artworks    Artwork[]
+  exhibitions Exhibition[]
+  meetups     Meetup[]
+}
+
+model Artwork {
+  id              String   @id @default(cuid())
+  titleKo         String
+  titleEn         String?
+  artist          String
+  artistEn        String?
+  year            String // "18세기 후반"처럼 범위로 적는 경우가 많아 문자열
+  medium          String
+  era             String // 조선 전기 | 조선 후기 | 근대 ...
+  imageUrl        String? // public/artworks/ 아래 파일만 사용
+  imageSource     String // 이미지 출처 표기
+  copyrightStatus String // expired | kogl | protected | checking
+  infoSource      String   @default("curated") // official | curated | user
+  origin          String   @default("staff") // staff | submission
+  isSample        Boolean  @default(true) // 세부 정보가 샘플 값인지
+  institutionId   String
+  submittedById   String?
+  createdAt       DateTime @default(now())
+
+  institution Institution    @relation(fields: [institutionId], references: [id])
+  submittedBy User?          @relation("ArtworkSubmitter", fields: [submittedById], references: [id])
+  tags        ArtworkTag[]
+  stories     Story[]
+  comments    Comment[]
+  likes       Like[]
+  saved       SavedArtwork[]
+  exhibitions ExhibitionArtwork[]
+  meetups     Meetup[]
+}
+
+model Tag {
+  id       String       @id @default(cuid())
+  nameKo   String       @unique
+  nameEn   String
+  artworks ArtworkTag[]
+}
+
+model ArtworkTag {
+  artworkId String
+  tagId     String
+  artwork   Artwork @relation(fields: [artworkId], references: [id], onDelete: Cascade)
+  tag       Tag     @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([artworkId, tagId])
+}
+
+// 작품별·언어별 스토리 묶음
+model Story {
+  id           String   @id @default(cuid())
+  artworkId    String
+  locale       String // ko | en
+  authorId     String?
+  reviewStatus String   @default("approved") // pending | approved
+  createdAt    DateTime @default(now())
+
+  artwork Artwork     @relation(fields: [artworkId], references: [id], onDelete: Cascade)
+  author  User?       @relation(fields: [authorId], references: [id])
+  cards   StoryCard[]
+
+  @@unique([artworkId, locale])
+}
+
+model StoryCard {
+  id      String @id @default(cuid())
+  storyId String
+  order   Int
+  kind    String // behind | artist | making | era
+  title   String
+  body    String
+  source  String @default("curated") // official | curated | user
+
+  story Story @relation(fields: [storyId], references: [id], onDelete: Cascade)
+}
+
+model Exhibition {
+  id            String   @id @default(cuid())
+  institutionId String
+  titleKo       String
+  titleEn       String?
+  startDate     DateTime
+  endDate       DateTime
+  isSample      Boolean  @default(true)
+
+  institution Institution         @relation(fields: [institutionId], references: [id])
+  artworks    ExhibitionArtwork[]
+}
+
+// 전시와 작품의 연결 (해당 작품이 그 전시에 나오는지)
+model ExhibitionArtwork {
+  exhibitionId String
+  artworkId    String
+  exhibition   Exhibition @relation(fields: [exhibitionId], references: [id], onDelete: Cascade)
+  artwork      Artwork    @relation(fields: [artworkId], references: [id], onDelete: Cascade)
+
+  @@id([exhibitionId, artworkId])
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  artworkId String
+  authorId  String
+  body      String
+  locale    String // 작성 언어
+  kind      String // impression(감상) | info(정보)
+  source    String? // 정보 댓글일 때 필수
+  createdAt DateTime @default(now())
+
+  artwork Artwork @relation(fields: [artworkId], references: [id], onDelete: Cascade)
+  author  User    @relation(fields: [authorId], references: [id])
+}
+
+// 이용자–작품 이분 네트워크의 연결선
+model Like {
+  userId    String
+  artworkId String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  artwork   Artwork  @relation(fields: [artworkId], references: [id], onDelete: Cascade)
+
+  @@id([userId, artworkId])
+}
+
+model SavedArtwork {
+  userId    String
+  artworkId String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  artwork   Artwork  @relation(fields: [artworkId], references: [id], onDelete: Cascade)
+
+  @@id([userId, artworkId])
+}
+
+model Friendship {
+  id          String   @id @default(cuid())
+  requesterId String
+  addresseeId String
+  status      String   @default("pending") // pending | accepted
+  createdAt   DateTime @default(now())
+
+  requester User @relation("FriendRequester", fields: [requesterId], references: [id], onDelete: Cascade)
+  addressee User @relation("FriendAddressee", fields: [addresseeId], references: [id], onDelete: Cascade)
+
+  @@unique([requesterId, addresseeId])
+}
+
+model Message {
+  id         String   @id @default(cuid())
+  senderId   String
+  receiverId String
+  body       String
+  createdAt  DateTime @default(now())
+  readAt     DateTime?
+
+  sender   User @relation("MessageSender", fields: [senderId], references: [id], onDelete: Cascade)
+  receiver User @relation("MessageReceiver", fields: [receiverId], references: [id], onDelete: Cascade)
+}
+
+model Block {
+  blockerId String
+  blockedId String
+  createdAt DateTime @default(now())
+  blocker   User     @relation("Blocker", fields: [blockerId], references: [id], onDelete: Cascade)
+  blocked   User     @relation("Blocked", fields: [blockedId], references: [id], onDelete: Cascade)
+
+  @@id([blockerId, blockedId])
+}
+
+model Meetup {
+  id            String   @id @default(cuid())
+  artworkId     String
+  institutionId String
+  hostId        String
+  date          DateTime
+  capacity      Int
+  description   String
+  createdAt     DateTime @default(now())
+
+  artwork      Artwork             @relation(fields: [artworkId], references: [id])
+  institution  Institution         @relation(fields: [institutionId], references: [id])
+  host         User                @relation(fields: [hostId], references: [id])
+  participants MeetupParticipant[]
+}
+
+model MeetupParticipant {
+  meetupId String
+  userId   String
+  joinedAt DateTime @default(now())
+  meetup   Meetup   @relation(fields: [meetupId], references: [id], onDelete: Cascade)
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([meetupId, userId])
+}
+
+model ArtworkSubmission {
+  id              String   @id @default(cuid())
+  submitterId     String
+  titleKo         String
+  titleEn         String?
+  artist          String
+  year            String
+  medium          String
+  era             String
+  institutionName String
+  tags            String   @default("") // 쉼표로 구분
+  story           String // 소개하고 싶은 이야기
+  infoSource      String // 정보 출처
+  imageSource     String // 이미지 출처 (필수)
+  copyrightStatus String // 저작권 상태 (필수)
+  status          String   @default("pending") // pending | approved | revision | rejected
+  adminNote       String?
+  artworkId       String? // 승인 후 만들어진 작품
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  submitter User @relation(fields: [submitterId], references: [id], onDelete: Cascade)
+}
+
+model Report {
+  id         String   @id @default(cuid())
+  reporterId String
+  targetType String // artwork | comment | user | meetup
+  targetId   String
+  reason     String
+  status     String   @default("open") // open | resolved
+  createdAt  DateTime @default(now())
+
+  reporter User @relation(fields: [reporterId], references: [id], onDelete: Cascade)
+}

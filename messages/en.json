@@ -1,0 +1,27 @@
+{
+  "common": {
+    "appName": "ARTVERSE",
+    "slogan": "Know the story, and you'll want to see it in person",
+    "sample": "Sample",
+    "loading": "Loading…",
+    "comingSoon": "This screen will be built in a later step.",
+    "back": "Back",
+    "logout": "Log out"
+  },
+  "nav": {
+    "home": "Home",
+    "explore": "Explore",
+    "meetups": "Go Together",
+    "messages": "Messages",
+    "me": "Me"
+  },
+  "login": {
+    "title": "Who would you like to be?",
+    "desc": "These are demo accounts. Pick one to log in.",
+    "admin": "Admin",
+    "foreign": "International user"
+  },
+  "home": {
+    "title": "Today's stories"
+  }
+}

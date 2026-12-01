@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="1100" viewBox="0 0 700 1100">
+  <rect width="100%" height="100%" fill="#7A4E45"/>
+  <rect x="35" y="55" width="630" height="990" fill="none" stroke="#F6E3DC" stroke-opacity="0.35" stroke-width="2"/>
+  <rect x="45.5" y="71.5" width="609" height="957" fill="none" stroke="#F6E3DC" stroke-opacity="0.18" stroke-width="1"/>
+  <g font-family="'Noto Serif KR','AppleMyungjo','Batang','Nanum Myeongjo',serif" fill="#F6E3DC" text-anchor="middle">
+    <text x="350" y="517" font-size="84" font-weight="600" letter-spacing="6.72">미인도</text>
+    <text x="350" y="588.4" font-size="26.88" opacity="0.8">신윤복 · 18세기 말~19세기 초</text>
+    <text x="350" y="968" font-size="16.8" opacity="0.6" font-family="sans-serif">자리 표시 이미지 · PLACEHOLDER</text>
+  </g>
+  <g transform="translate(574 132)">
+    <rect x="-29.4" y="0" width="58.8" height="58.8" fill="#C8553D" opacity="0.9"/>
+    <text x="0" y="38.64" font-size="18.48" fill="#FAF7F0" text-anchor="middle" font-family="sans-serif">샘플</text>
+  </g>
+</svg>
