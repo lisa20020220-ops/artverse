@@ -2,6 +2,7 @@ import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { MessageCircle, MapPin, Sparkles, ChevronRight } from "lucide-react";
 import LikeButton from "./LikeButton";
+import LinkPending from "./LinkPending";
 import ArtworkImage from "./ArtworkImage";
 import { SampleTag } from "./badges";
 import type { FeedSlot } from "@/lib/feed";
@@ -78,8 +79,9 @@ export default function FeedCard({ a, slot }: { a: FeedArtwork; slot: FeedSlot }
               <p className="mt-1 line-clamp-2 text-[14px] leading-6 text-ink-soft">{firstSentence(a.preview.body)}</p>
             </div>
           )}
-          <span className="mt-3 inline-flex items-center gap-0.5 text-[13px] font-semibold text-dan">
+          <span className="mt-3 inline-flex items-center gap-1 text-[13px] font-semibold text-dan">
             {t("home.readMore")} <ChevronRight size={15} />
+            <LinkPending />
           </span>
         </Link>
       </div>
