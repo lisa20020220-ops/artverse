@@ -10,6 +10,7 @@ export default async function SubmitPage({ searchParams }: { searchParams: Promi
   const tc = await getTranslations("common");
   const { edit } = await searchParams;
   const institutions = await db.institution.findMany({ orderBy: { nameKo: "asc" } });
+  const artists = [...new Set((await db.artwork.findMany({ select: { artist: true }, orderBy: { artist: "asc" } })).map((a) => a.artist))];
 
   // 보완 요청 받은 신청을 고치는 경우, 기존 내용을 채워 둔다
   const existing = edit ? await db.artworkSubmission.findFirst({ where: { id: edit, submitterId: me.id, status: "revision" } }) : null;
@@ -29,7 +30,7 @@ export default async function SubmitPage({ searchParams }: { searchParams: Promi
           <p className="mt-3 rounded-xl bg-dan-soft px-3.5 py-2.5 text-[13px] leading-5 text-dan-deep">{existing.adminNote}</p>
         )}
       </div>
-      <SubmissionForm institutions={institutions.map((i) => i.nameKo)} initial={initial} editId={existing?.id} />
+      <SubmissionForm institutions={institutions.map((i) => i.nameKo)} artists={artists} initial={initial} editId={existing?.id} />
     </>
   );
 }

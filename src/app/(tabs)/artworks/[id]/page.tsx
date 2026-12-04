@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Languages, MessageCircle } from "lucide-react";
+import { Languages, MessageCircle, Route, Telescope } from "lucide-react";
 import { db } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
 import LikeButton from "@/components/LikeButton";
@@ -18,6 +18,7 @@ import StoryCarousel from "@/components/StoryCarousel";
 import VisitInfoBox from "@/components/VisitInfoBox";
 import RelatedArtworks from "@/components/RelatedArtworks";
 import BackButton from "@/components/BackButton";
+import DocentBox from "@/components/DocentBox";
 import { SampleTag, SourceBadge } from "@/components/badges";
 
 // 이용자 여정 ② 흥미(스토리) → ③ 공유(댓글) → ⑤ 방문(관람 정보)을 한 화면에 잇는다
@@ -35,18 +36,38 @@ export default async function ArtworkPage({ params }: { params: Promise<{ id: st
       tags: { include: { tag: true } },
       stories: { include: { cards: { orderBy: { order: "asc" } } } },
       exhibitions: { include: { exhibition: true } },
+      themes: { include: { theme: true } },
       comments: { include: { author: true }, orderBy: { createdAt: "desc" } },
       _count: { select: { likes: true, comments: true } },
     },
   });
   if (!artwork) notFound();
 
+  // 조회 기록 → 성과 리포트의 스토리 조회 수·롱테일 조회 비율
+  await db.artworkView.create({ data: { userId: user.id, artworkId: id } });
+
   const now = new Date();
   const [liked, saved] = await Promise.all([
     db.like.findUnique({ where: { userId_artworkId: { userId: user.id, artworkId: id } } }),
     db.savedArtwork.findUnique({ where: { userId_artworkId: { userId: user.id, artworkId: id } } }),
   ]);
+  /**
+   * 새로운 시각 (기획서 Ⅴ-5 약한 연결 노출)
+   * [과제 설명용] 새로운 정보는 가까운 친구보다 느슨한 관계에서 들어온다 (Granovetter, 1973).
+   * 친구가 아닌 이용자, 또는 다른 언어로 쓴 이용자의 정보 댓글·방문 후기·외국어 댓글을 골라 위쪽에 따로 보여 준다.
+   */
+  const friendships = await db.friendship.findMany({
+    where: { status: "accepted", OR: [{ requesterId: user.id }, { addresseeId: user.id }] },
+  });
+  const friendIds = new Set(friendships.map((f) => (f.requesterId === user.id ? f.addresseeId : f.requesterId)));
+  const perspectives = artwork.comments
+    .filter((c) => c.authorId !== user.id && !friendIds.has(c.authorId) && (c.locale !== locale || c.kind !== "impression"))
+    .slice(0, 2);
+  const perspectiveIds = new Set(perspectives.map((c) => c.id));
+  const restComments = artwork.comments.filter((c) => !perspectiveIds.has(c.id));
+
   const openMeetups = await db.meetup.count({ where: { artworkId: id, date: { gte: now } } });
+  const visitCount = artwork.comments.filter((c) => c.kind === "visit").length;
   const all = await db.artwork.findMany({ include: { tags: { include: { tag: true } } } });
   const related = findRelated(artwork, all);
 
@@ -107,6 +128,19 @@ export default async function ArtworkPage({ params }: { params: Promise<{ id: st
           ))}
         </ul>
 
+        {/* 이 작품이 들어 있는 공동 테마 */}
+        {artwork.themes.length > 0 && (
+          <ul className="mt-3 space-y-1.5">
+            {artwork.themes.map(({ theme: th }) => (
+              <li key={th.id}>
+                <Link href={`/themes/${th.id}`} className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-dan">
+                  <Route size={14} /> {t("theme.inTheme")} {pick(th.titleKo, th.titleEn, locale)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+
         <div className="mt-5 flex items-center gap-5 border-y border-line py-3">
           <LikeButton artworkId={artwork.id} liked={!!liked} count={artwork._count.likes} size={22} />
           <a href="#comments" className="inline-flex items-center gap-1.5 text-sm text-ink-soft">
@@ -144,6 +178,13 @@ export default async function ArtworkPage({ params }: { params: Promise<{ id: st
         </section>
       )}
 
+      {/* AI 도슨트: 검수된 스토리 안에서만 답한다 */}
+      {story && (
+        <div className="pt-6">
+          <DocentBox artworkId={artwork.id} />
+        </div>
+      )}
+
       {/* 관람 정보 */}
       <div className="pt-10">
         <VisitInfoBox
@@ -166,6 +207,7 @@ export default async function ArtworkPage({ params }: { params: Promise<{ id: st
               : null
           }
           openMeetups={openMeetups}
+          visitCount={visitCount}
         />
       </div>
 
@@ -183,7 +225,20 @@ export default async function ArtworkPage({ params }: { params: Promise<{ id: st
         {artwork.comments.length === 0 ? (
           <p className="mt-6 text-sm text-ink-mute">{t("artwork.noComments")}</p>
         ) : (
-          <CommentList comments={artwork.comments} viewerId={user.id} isAdmin={user.role === "admin"} />
+          <>
+            {perspectives.length > 0 && (
+              <div className="mt-6 rounded-2xl border border-src-official/20 bg-src-official/[0.04] p-4">
+                <p className="flex items-center gap-1.5 text-[13px] font-semibold text-src-official">
+                  <Telescope size={15} /> {t("artwork.perspectivesTitle")}
+                </p>
+                <p className="mt-0.5 text-[11px] leading-4 text-ink-mute">{t("artwork.perspectivesDesc")}</p>
+                <div className="-mt-2">
+                  <CommentList comments={perspectives} viewerId={user.id} isAdmin={user.role === "admin"} />
+                </div>
+              </div>
+            )}
+            {restComments.length > 0 && <CommentList comments={restComments} viewerId={user.id} isAdmin={user.role === "admin"} />}
+          </>
         )}
       </section>
     </article>

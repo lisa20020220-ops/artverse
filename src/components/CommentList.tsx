@@ -40,10 +40,10 @@ export default async function CommentList({ comments, viewerId, isAdmin }: { com
                 {c.author.badge && <span className="text-[10px] font-semibold text-dan">{c.author.badge}</span>}
                 <span
                   className={`rounded px-1.5 text-[10px] font-semibold leading-[18px] ${
-                    c.kind === "info" ? "bg-src-user/10 text-src-user" : "bg-ink/5 text-ink-soft"
+                    c.kind === "info" ? "bg-src-user/10 text-src-user" : c.kind === "visit" ? "bg-dan-soft text-dan-deep" : "bg-ink/5 text-ink-soft"
                   }`}
                 >
-                  {t(c.kind === "info" ? "info" : "impression")}
+                  {t(c.kind === "info" || c.kind === "visit" ? c.kind : "impression")}
                 </span>
                 <span className="text-[11px] text-ink-mute">{format.relativeTime(c.createdAt, now)}</span>
               </div>

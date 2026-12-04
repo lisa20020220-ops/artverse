@@ -5,7 +5,8 @@ import { getLocale } from "next-intl/server";
 import { db } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
 import { translate } from "@/lib/translate";
-import type { Locale } from "@/lib/constants";
+import { COMMENT_KINDS, type CommentKind, type Locale } from "@/lib/constants";
+import { refreshCuratorBadge } from "@/lib/curator";
 
 /**
  * 좋아요 토글
@@ -29,14 +30,18 @@ export async function setSaved(artworkId: string, saved: boolean) {
   return { saved };
 }
 
-export type CommentState = { ok: boolean; error?: "empty" | "sourceRequired" | "tooLong" };
+export type CommentState = { ok: boolean; error?: "empty" | "sourceRequired" | "tooLong"; newBadge?: boolean };
 
-/** 댓글 작성: 감상(impression) / 정보(info). 정보 댓글은 출처가 꼭 있어야 한다 */
+/**
+ * 댓글 작성: 감상(impression) / 정보(info) / 방문 후기(visit). 정보 댓글은 출처가 꼭 있어야 한다.
+ * 방문 후기는 이용자 여정 ⑤ 방문의 결과를 다시 작품 페이지에 남겨, 다른 이용자의 ① 발견으로 잇는다 (선순환).
+ */
 export async function addComment(artworkId: string, _prev: CommentState, form: FormData): Promise<CommentState> {
   const user = await requireUser();
   const locale = await getLocale();
   const body = String(form.get("body") ?? "").trim();
-  const kind = form.get("kind") === "info" ? "info" : "impression";
+  const raw = String(form.get("kind"));
+  const kind: CommentKind = (COMMENT_KINDS as readonly string[]).includes(raw) ? (raw as CommentKind) : "impression";
   const source = String(form.get("source") ?? "").trim();
 
   if (!body) return { ok: false, error: "empty" };
@@ -46,8 +51,10 @@ export async function addComment(artworkId: string, _prev: CommentState, form: F
   await db.comment.create({
     data: { artworkId, authorId: user.id, body, kind, source: kind === "info" ? source : null, locale },
   });
+  // 정보 댓글·방문 후기는 기여 점수가 된다 → 기준을 넘으면 시민 큐레이터 배지
+  const newBadge = kind !== "impression" && (await refreshCuratorBadge(db, user.id));
   revalidatePath(`/artworks/${artworkId}`);
-  return { ok: true };
+  return { ok: true, newBadge };
 }
 
 export async function deleteComment(commentId: string) {

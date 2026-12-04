@@ -3,6 +3,7 @@ import { db } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
 import { mixFeed } from "@/lib/feed";
 import FeedCard, { type FeedArtwork } from "@/components/FeedCard";
+import ThemeStrip from "@/components/ThemeStrip";
 
 // 이용자 여정 ① 발견: 스토리 피드로 작품을 처음 만난다
 export default async function HomePage() {
@@ -19,6 +20,10 @@ export default async function HomePage() {
     },
   });
 
+  // 작품별 방문 후기 수
+  const visits = await db.comment.groupBy({ by: ["artworkId"], where: { kind: "visit" }, _count: true });
+  const visitCount = new Map(visits.map((v) => [v.artworkId, v._count]));
+
   const items = artworks.map((a) => {
     // 이용자 언어의 스토리 → 없으면 한국어 스토리
     const story = a.stories.find((s) => s.locale === locale) ?? a.stories.find((s) => s.locale === "ko");
@@ -27,6 +32,7 @@ export default async function HomePage() {
       ...a,
       likeCount: a._count.likes,
       commentCount: a._count.comments,
+      visitCount: visitCount.get(a.id) ?? 0,
       liked: a.likes.length > 0,
       preview: card ? { title: card.title, body: card.body, fallback: story!.locale !== locale } : null,
       isRegional: a.institution.isRegional,
@@ -51,7 +57,9 @@ export default async function HomePage() {
         <p className="mt-3 rounded-xl bg-hanji/70 px-3.5 py-2.5 text-xs leading-5 text-ink-soft">{t("home.mixNote")}</p>
       </section>
 
-      <div>
+      <ThemeStrip />
+
+      <div className="mt-2">
         {feed.map(({ item, slot }) => (
           <FeedCard key={item.id} a={item} slot={slot} />
         ))}

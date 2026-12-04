@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Hourglass, Landmark, Lock, ScrollText, Info, ImageOff, Check } from "lucide-react";
 import { submitArtwork, type SubmissionFormState } from "@/actions/submission";
 import { COPYRIGHT_STATUSES, ERAS, ERA_KEYS, canShowImage } from "@/lib/constants";
+import { canonicalArtist } from "@/lib/artists";
 
 const COPYRIGHT_ICON = { expired: Hourglass, kogl: Landmark, protected: Lock, checking: ScrollText } as const;
 
@@ -14,7 +15,7 @@ type Initial = Partial<Record<string, string>>;
  * 작품 등록 신청 폼 (이용자 여정 ③ 공유)
  * 이미지 출처와 저작권 상태는 필수 입력이다.
  */
-export default function SubmissionForm({ institutions, initial, editId }: { institutions: string[]; initial?: Initial; editId?: string }) {
+export default function SubmissionForm({ institutions, artists, initial, editId }: { institutions: string[]; artists: string[]; initial?: Initial; editId?: string }) {
   const t = useTranslations("submit");
   const te = useTranslations("era");
   const [state, action, pending] = useActionState<SubmissionFormState, FormData>(submitArtwork, {});
@@ -23,6 +24,9 @@ export default function SubmissionForm({ institutions, initial, editId }: { inst
   const [storyLen, setStoryLen] = useState((v.story ?? "").length);
   // select 는 폼 초기화 때 값이 사라지므로 상태로 들고 있는다
   const [era, setEra] = useState(v.era ?? "");
+  // 작가명 표기 통일 (전거통제): '단원' → '김홍도' 처럼 대표 표기를 추천한다
+  const [artist, setArtist] = useState(v.artist ?? "");
+  const canon = canonicalArtist(artist, artists);
   const err = state.error;
 
   const field = (name: string) =>
@@ -53,12 +57,25 @@ export default function SubmissionForm({ institutions, initial, editId }: { inst
         </Label>
         <div className="grid grid-cols-2 gap-3">
           <Label text={t("artist")} required>
-            <input name="artist" defaultValue={v.artist} placeholder={t("artistPh")} className={field("artist")} />
+            <input name="artist" list="artists" value={artist} onChange={(e) => setArtist(e.target.value)} placeholder={t("artistPh")} className={field("artist")} />
+            <datalist id="artists">
+              {artists.map((n) => (
+                <option key={n} value={n} />
+              ))}
+            </datalist>
           </Label>
           <Label text={t("year")} required>
             <input name="year" defaultValue={v.year} placeholder={t("yearPh")} className={field("year")} />
           </Label>
         </div>
+        {canon && (
+          <p className="-mt-1 flex flex-wrap items-center gap-1.5 rounded-xl bg-src-official/[0.06] px-3 py-2 text-[12px] text-src-official">
+            {t("artistAlias", { from: artist, to: canon })}
+            <button type="button" onClick={() => setArtist(canon)} className="rounded-full bg-src-official px-2 py-0.5 text-[11px] font-semibold text-paper">
+              {t("artistAliasApply")}
+            </button>
+          </p>
+        )}
         <Label text={t("medium")} required>
           <input name="medium" defaultValue={v.medium} placeholder={t("mediumPh")} className={field("medium")} />
         </Label>

@@ -37,6 +37,8 @@ model User {
   blocks              Block[]             @relation("Blocker")
   blockedBy           Block[]             @relation("Blocked")
   submittedArtworks   Artwork[]           @relation("ArtworkSubmitter")
+  views               ArtworkView[]
+  docentQuestions     DocentQuestion[]
 }
 
 model Institution {
@@ -90,6 +92,9 @@ model Artwork {
   saved       SavedArtwork[]
   exhibitions ExhibitionArtwork[]
   meetups     Meetup[]
+  views       ArtworkView[]
+  questions   DocentQuestion[]
+  themes      ThemeArtwork[]
 }
 
 model Tag {
@@ -165,7 +170,7 @@ model Comment {
   authorId  String
   body      String
   locale    String // 작성 언어
-  kind      String // impression(감상) | info(정보)
+  kind      String // impression(감상) | info(정보) | visit(방문 후기)
   source    String? // 정보 댓글일 때 필수
   createdAt DateTime @default(now())
 
@@ -289,4 +294,53 @@ model Report {
   createdAt  DateTime @default(now())
 
   reporter User @relation(fields: [reporterId], references: [id], onDelete: Cascade)
+}
+
+// 작품 상세 조회 기록 → 성과 지표(스토리 조회 수, 롱테일 조회 비율)에 쓴다
+model ArtworkView {
+  id        String   @id @default(cuid())
+  userId    String
+  artworkId String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  artwork   Artwork  @relation(fields: [artworkId], references: [id], onDelete: Cascade)
+
+  @@index([artworkId])
+}
+
+// AI 도슨트에게 들어온 질문. 답하지 못한 질문은 운영진 리포트에서 스토리 보강 소재가 된다
+model DocentQuestion {
+  id        String   @id @default(cuid())
+  artworkId String
+  userId    String
+  question  String
+  answered  Boolean
+  cardTitle String? // 답의 근거가 된 스토리 카드 제목
+  createdAt DateTime @default(now())
+  artwork   Artwork  @relation(fields: [artworkId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// 공동 테마 큐레이션: 여러 기관의 작품을 하나의 이야기로 엮는다
+model Theme {
+  id       String         @id
+  titleKo  String
+  titleEn  String?
+  descKo   String
+  descEn   String?
+  order    Int            @default(0)
+  isSample Boolean        @default(true)
+  artworks ThemeArtwork[]
+}
+
+model ThemeArtwork {
+  themeId   String
+  artworkId String
+  order     Int
+  noteKo    String // 테마 안에서 이 작품을 보는 이유 (한 줄)
+  noteEn    String?
+  theme     Theme   @relation(fields: [themeId], references: [id], onDelete: Cascade)
+  artwork   Artwork @relation(fields: [artworkId], references: [id], onDelete: Cascade)
+
+  @@id([themeId, artworkId])
 }

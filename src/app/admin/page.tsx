@@ -8,6 +8,9 @@ import { resolveReport } from "@/actions/admin";
 import { logout } from "@/actions/session";
 import AdminReviewForm from "@/components/AdminReviewForm";
 import AdminResetButton from "@/components/AdminResetButton";
+import AiSourceCheck from "@/components/AiSourceCheck";
+import InsightsReport from "@/components/admin/InsightsReport";
+import { checkSubmission } from "@/lib/ai/sourceCheck";
 import SubmissionStatus from "@/components/SubmissionStatus";
 import { CopyrightBadge } from "@/components/badges";
 
@@ -19,10 +22,10 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   const t = await getTranslations();
   const f = await getFormatter();
   const sp = await searchParams;
-  const tab = sp.tab === "reports" ? "reports" : "submissions";
+  const tab = sp.tab === "reports" || sp.tab === "insights" ? sp.tab : "submissions";
   const showAll = sp.filter === "all";
 
-  const [submissions, reports, institutions, pendingCount, openReports] = await Promise.all([
+  const [submissions, reports, institutions, existing, pendingCount, openReports] = await Promise.all([
     db.artworkSubmission.findMany({
       where: showAll ? {} : { status: "pending" },
       include: { submitter: true },
@@ -30,10 +33,16 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     }),
     db.report.findMany({ include: { reporter: true }, orderBy: [{ status: "asc" }, { createdAt: "desc" }] }),
     db.institution.findMany({ select: { nameKo: true } }),
+    db.artwork.findMany({ select: { titleKo: true, artist: true } }),
     db.artworkSubmission.count({ where: { status: "pending" } }),
     db.report.count({ where: { status: "open" } }),
   ]);
-  const knownInstitutions = new Set(institutions.map((i) => i.nameKo));
+  // AI 출처 확인 보조가 대조할 데이터: 기관 목록, 게시된 작품 제목, 작가 표기
+  const checkCtx = {
+    institutions: institutions.map((i) => i.nameKo),
+    artworkTitles: existing.map((a) => a.titleKo),
+    artists: [...new Set(existing.map((a) => a.artist))],
+  };
 
   // 신고 대상 정보 (링크와 요약)
   const targets = await Promise.all(
@@ -69,17 +78,19 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             </button>
           </form>
         </div>
-        <nav className="grid grid-cols-2 text-sm font-semibold">
-          {(["submissions", "reports"] as const).map((k) => (
+        <nav className="grid grid-cols-3 text-sm font-semibold">
+          {(["submissions", "reports", "insights"] as const).map((k) => (
             <Link key={k} href={`/admin?tab=${k}`} className={`border-b-2 py-2.5 text-center ${tab === k ? "border-dan text-paper" : "border-transparent text-paper/50"}`}>
-              {t(`admin.${k}`)}{" "}
-              <span className="ml-0.5 rounded-full bg-dan px-1.5 text-[11px] text-paper">{k === "submissions" ? pendingCount : openReports}</span>
+              {t(k === "insights" ? "admin.insightsTab" : `admin.${k}`)}{" "}
+              {k !== "insights" && <span className="ml-0.5 rounded-full bg-dan px-1.5 text-[11px] text-paper">{k === "submissions" ? pendingCount : openReports}</span>}
             </Link>
           ))}
         </nav>
       </header>
 
-      {tab === "submissions" ? (
+      {tab === "insights" ? (
+        <InsightsReport />
+      ) : tab === "submissions" ? (
         <section className="px-4 pb-10 pt-4">
           <div className="inline-flex rounded-full bg-hanji p-0.5 text-xs font-semibold">
             <Link href="/admin?tab=submissions" className={`rounded-full px-3 py-1 ${!showAll ? "bg-ink text-paper" : "text-ink-mute"}`}>
@@ -113,14 +124,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                   </p>
 
                   <dl className="mt-3 space-y-2.5 rounded-xl bg-hanji/50 p-3 text-[13px]">
-                    <Row label={t("admin.institution")}>
-                      {s.institutionName}
-                      {!knownInstitutions.has(s.institutionName) && (
-                        <span className="mt-1 flex items-start gap-1 text-[11px] text-dan-deep">
-                          <AlertTriangle size={12} className="mt-px shrink-0" /> {t("admin.newInstitution")}
-                        </span>
-                      )}
-                    </Row>
+                    <Row label={t("admin.institution")}>{s.institutionName}</Row>
                     {s.tags && <Row label={t("admin.tags")}>{s.tags.split(",").map((x) => `#${x}`).join(" ")}</Row>}
                     <Row label={t("admin.story")}>
                       <span className="whitespace-pre-wrap leading-6">{s.story}</span>
@@ -136,6 +140,8 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                       )}
                     </Row>
                   </dl>
+
+                  {s.status === "pending" && <AiSourceCheck findings={checkSubmission(s, checkCtx)} />}
 
                   {s.status === "approved" && s.artworkId ? (
                     <Link href={`/artworks/${s.artworkId}`} className="mt-3 inline-flex items-center gap-1 text-[13px] font-semibold text-src-user">

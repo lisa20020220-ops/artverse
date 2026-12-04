@@ -10,6 +10,7 @@ import { logout } from "@/actions/session";
 import PageHeader from "@/components/PageHeader";
 import LanguageSwitch from "@/components/LanguageSwitch";
 import MeetupCard from "@/components/MeetupCard";
+import ParticipationLadder from "@/components/ParticipationLadder";
 
 const TABS = ["likes", "saved", "comments", "meetups"] as const;
 type Tab = (typeof TABS)[number];
@@ -84,6 +85,9 @@ export default async function MePage({ searchParams }: { searchParams: Promise<{
         </Link>
       </section>
 
+      {/* 단계적 참여 사다리 → 시민 큐레이터 */}
+      {me.role !== "admin" && <ParticipationLadder userId={me.id} badge={me.badge} />}
+
       {/* 작품 등록 신청 (이용자 여정 ③ 공유) */}
       <section className="px-5 pt-6">
         <div className="overflow-hidden rounded-3xl bg-ink p-5 text-paper">
@@ -126,7 +130,7 @@ export default async function MePage({ searchParams }: { searchParams: Promise<{
                 <li key={c.id} className="py-3">
                   <Link href={`/artworks/${c.artworkId}#comments`}>
                     <p className="text-xs text-ink-mute">
-                      <span className="font-serif font-semibold text-ink">{artworkTitle(c.artwork, locale).text}</span> · {t(`comment.${c.kind === "info" ? "info" : "impression"}`)} ·{" "}
+                      <span className="font-serif font-semibold text-ink">{artworkTitle(c.artwork, locale).text}</span> · {t(`comment.${c.kind === "info" || c.kind === "visit" ? c.kind : "impression"}` as "comment.info")} ·{" "}
                       {format.relativeTime(c.createdAt, now)}
                     </p>
                     <p className="mt-1 line-clamp-2 text-sm leading-6">{c.body}</p>

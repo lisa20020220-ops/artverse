@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
-import { Building2, CalendarDays, Clock, MapPin, ExternalLink, UsersRound } from "lucide-react";
+import { Building2, CalendarDays, Clock, MapPin, ExternalLink, UsersRound, Footprints } from "lucide-react";
 import { SampleTag } from "./badges";
 import type { ExhibitionState } from "@/lib/exhibition";
 
@@ -9,10 +9,11 @@ type Props = {
   institution: { id: string; name: string; address: string; hours: string; homepage: string; isSample: boolean };
   exhibition: { title: string; startDate: Date; endDate: Date; isSample: boolean; state: ExhibitionState } | null;
   openMeetups: number;
+  visitCount: number;
 };
 
 // 이용자 여정 ⑤ 방문: 이야기를 읽은 뒤 실제로 보러 갈 수 있도록 관람 정보를 한곳에 모은다
-export default function VisitInfoBox({ artworkId, institution, exhibition, openMeetups }: Props) {
+export default function VisitInfoBox({ artworkId, institution, exhibition, openMeetups, visitCount }: Props) {
   const t = useTranslations("visit");
   const f = useFormatter();
   const fmt = (d: Date) => f.dateTime(d, { year: "numeric", month: "short", day: "numeric" });
@@ -73,6 +74,17 @@ export default function VisitInfoBox({ artworkId, institution, exhibition, openM
           className="flex items-center gap-1 text-[13px] font-semibold text-src-official"
         >
           {t("homepage")} <ExternalLink size={13} />
+        </a>
+      </div>
+
+      {/* 방문 후기: 다녀온 사람의 후기가 다음 사람의 방문 동기가 된다 */}
+      <div className="flex items-center justify-between gap-3 border-t border-line px-5 py-3.5">
+        <span className="flex items-center gap-1.5 text-xs text-ink-soft">
+          <Footprints size={15} className="text-dan" />
+          {visitCount > 0 ? t("visitedCount", { count: visitCount }) : t("noVisitsYet")}
+        </span>
+        <a href="#visit-review" className="shrink-0 rounded-full border border-dan/40 px-3 py-1.5 text-xs font-semibold text-dan hover:bg-dan-soft/50">
+          {t("iVisited")}
         </a>
       </div>
 

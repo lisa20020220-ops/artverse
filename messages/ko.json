@@ -34,7 +34,8 @@
   "feed": {
     "hidden": "숨은 명작",
     "regional": "지역 미술관",
-    "popular": "인기"
+    "popular": "인기",
+    "visited": "{count}명 다녀옴"
   },
   "era": {
     "earlyJoseon": "조선 전기",
@@ -81,7 +82,9 @@
     "save": "보고 싶어요",
     "saved": "저장됨",
     "placeholderSource": "ARTVERSE 자리 표시 이미지 (교체 예정)",
-    "hiddenSource": "이미지 미게시 (저작권 보호 작품)"
+    "hiddenSource": "이미지 미게시 (저작권 보호 작품)",
+    "perspectivesTitle": "새로운 시각",
+    "perspectivesDesc": "친구가 아닌 이용자, 다른 언어를 쓰는 이용자가 들려준 이야기예요. 새로운 해석은 느슨한 관계에서 들어와요."
   },
   "source": {
     "official": "기관 공식 정보",
@@ -100,7 +103,10 @@
     "address": "주소",
     "homepage": "기관 누리집",
     "createMeetup": "함께 보러 가기 모임 만들기",
-    "openMeetups": "이 작품 모임 {count}개가 모집 중이에요"
+    "openMeetups": "이 작품 모임 {count}개가 모집 중이에요",
+    "visitedCount": "{count}명이 직접 보고 왔어요",
+    "noVisitsYet": "아직 방문 후기가 없어요",
+    "iVisited": "다녀왔어요 · 후기 쓰기"
   },
   "comment": {
     "impression": "감상",
@@ -121,7 +127,12 @@
       "sourceRequired": "정보 댓글은 출처를 꼭 적어야 해요.",
       "tooLong": "500자 이내로 적어 주세요."
     },
-    "kindHelp": "감상은 느낌을, 정보는 사실을 나눠요"
+    "kindHelp": "감상은 느낌을, 정보는 출처 있는 사실을, 방문 후기는 직접 본 경험을 나눠요",
+    "visit": "방문 후기",
+    "placeholderVisit": "직접 보니 어땠나요? 사진으로는 몰랐던 점을 나눠 주세요",
+    "visitHelp": "실제로 보고 온 경험을 남겨 주세요. 다음에 갈 사람에게 큰 도움이 돼요.",
+    "newBadge": "축하해요! 기여가 쌓여 '시민 큐레이터' 배지를 받았어요.",
+    "aiTranslated": "AI 번역"
   },
   "explore": {
     "placeholder": "작품명, 작가, 태그로 검색",
@@ -241,7 +252,8 @@
       "capacity": "인원은 2명에서 10명 사이로 정해 주세요.",
       "description": "모임 소개를 5자 이상 적어 주세요.",
       "safety": "안전 수칙에 동의해 주세요."
-    }
+    },
+    "writeReview": "다녀온 모임이에요 · 방문 후기 쓰기"
   },
   "me": {
     "title": "내 정보",
@@ -326,7 +338,9 @@
       "copyrightStatus": "저작권 상태를 골라 주세요.",
       "agree": "마지막 확인란에 체크해 주세요.",
       "notEditable": "이 신청은 지금 고칠 수 없어요."
-    }
+    },
+    "artistAlias": "작가명은 “{to}”(으)로 적어요 (“{from}” → “{to}”)",
+    "artistAliasApply": "바꾸기"
   },
   "submissions": {
     "title": "내 신청 목록",
@@ -384,11 +398,118 @@
     "resetButton": "처음 상태로 되돌리기",
     "resetConfirm": "정말 모든 데이터를 처음 상태로 되돌릴까요? 되돌릴 수 없어요.",
     "resetting": "되돌리는 중…",
-    "resetDone": "처음 상태로 되돌렸어요."
+    "resetDone": "처음 상태로 되돌렸어요.",
+    "ai": {
+      "title": "AI 출처 확인 보조",
+      "warnCount": "확인할 점 {count}개",
+      "allOk": "특이 사항 없음",
+      "note": "AI가 기관·작품 데이터와 대조한 결과예요(모의). 최종 판단은 운영진이 해요.",
+      "f": {
+        "institutionKnown": "소장 기관이 기관 목록에 있어요.",
+        "institutionUnknown": "“{name}”은(는) 등록되지 않은 기관이에요. 승인하면 '정보 확인 필요' 상태로 새로 만들어져요.",
+        "duplicate": "“{title}”(이)라는 작품이 이미 게시되어 있어요. 중복 등록인지 확인하세요.",
+        "artistAlias": "작가명 표기 통일: “{from}” → “{to}”. 승인하면 대표 표기로 게시돼요.",
+        "artistKnown": "작가명이 기존 표기와 같아요.",
+        "artistNew": "“{name}”은(는) 처음 등록되는 작가예요. 표기를 확인해 주세요.",
+        "modernCopyright": "근현대 작품을 '저작권 만료'로 신청했어요. 작가가 세상을 떠난 해를 확인하세요 (사후 70년 보호).",
+        "noImage": "저작권이 있거나 확인 중이라 이미지 없이 게시돼요.",
+        "infoSourceOk": "정보 출처가 구체적이에요.",
+        "infoSourceVague": "정보 출처가 구체적이지 않아요. 도록 이름, 기관 누리집 주소처럼 확인할 수 있는 출처가 필요해요.",
+        "imageSourceVague": "이미지 출처가 막연해요. 인터넷에서 가져온 이미지는 쓸 수 없어요."
+      }
+    },
+    "insightsTab": "성과 리포트"
   },
   "notFound": {
     "title": "찾는 화면이 없어요",
     "desc": "주소가 바뀌었거나 삭제된 내용일 수 있어요.",
     "home": "홈으로 가기"
+  },
+  "docent": {
+    "title": "AI 도슨트에게 물어보기",
+    "aiLabel": "AI 도움",
+    "desc": "운영진이 검수한 이야기 안에서만, 근거와 함께 답해요. 이야기에 없는 내용은 모른다고 답해요.",
+    "thinking": "이야기에서 찾는 중…",
+    "basis": "근거 카드",
+    "noAnswer": "검수된 이야기에는 없는 내용이에요. 정보 댓글로 다른 이용자에게 물어보거나 소장 기관에 확인해 보세요. 이 질문은 운영진에게 전달돼 이야기를 보강하는 데 쓰여요.",
+    "placeholder": "예: 그림 속 글귀는 무슨 뜻이야?",
+    "ask": "묻기",
+    "suggest": {
+      "behind": "숨은 이야기가 뭐야?",
+      "artist": "화가는 어떤 사람이야?",
+      "making": "어떻게 그렸어?",
+      "era": "그때는 어떤 시대였어?"
+    }
+  },
+  "insightsReport": {
+    "intro": "시연 데이터로 계산한 실제 값이에요. 기획서 Ⅶ의 성과 지표와 네트워크 중심성 분석을 기관에 제공하는 '이용자 반응 리포트' 형태로 보여 줘요.",
+    "kpiTitle": "성과 지표",
+    "kpiNote": "목표 수치는 시범 운영에서 기준값을 측정한 뒤 정해요.",
+    "e": {
+      "access": "한국 미술 접근성·흥미",
+      "participation": "자발적 정보 생산·공유",
+      "exchange": "작품을 매개로 한 교류",
+      "global": "국내외 문화 교류",
+      "visit": "실제 방문 확대",
+      "longtail": "덜 알려진 작품·지역 미술관 발견"
+    },
+    "m": {
+      "views": "스토리 조회 수",
+      "avgArtworks": "1인 평균 감상 작품 수",
+      "infoComments": "정보 댓글 수",
+      "submissions": "등록 신청 / 게시",
+      "friends": "친구 맺기 수",
+      "meetups": "함께 보러 가기 모임 수",
+      "foreignUsers": "외국어 이용자 비율",
+      "otherLangComments": "다른 언어 댓글 수",
+      "saved": "보고 싶은 작품 저장 수",
+      "visitReviews": "방문 후기 수",
+      "longTail": "상위 10% 외 작품 조회 비율",
+      "regionalViews": "지역 기관 작품 조회 수"
+    },
+    "th": {
+      "access": "관련 이론: 구조적 공백",
+      "participation": "관련 이론: 집단지성, 참여 문화",
+      "exchange": "관련 이론: 사회적 객체, 사회자본",
+      "global": "관련 이론: 약한 연결",
+      "visit": "관련 이론: 네트워크 효과",
+      "longtail": "관련 이론: 롱테일, 선호적 연결 보정"
+    },
+    "popularTitle": "인기 작품 (좋아요)",
+    "bridgeTitle": "다리 역할 작품 (매개 중심성)",
+    "bridgeDesc": "취향이 서로 다른 이용자들을 이어 주는 작품이에요. 기관의 테마 큐레이션이나 전시 기획 소재로 추천해요.",
+    "hubTitle": "시민 큐레이터 후보 (연결 중심성)",
+    "hubDesc": "좋아요·댓글로 가장 많은 작품과 연결된 이용자예요.",
+    "degree": "작품 {count}점과 연결",
+    "questionsTitle": "AI 도슨트가 답하지 못한 질문",
+    "questionsDesc": "검수된 이야기에 없던 질문이에요. 큐레이터가 스토리를 보강할 소재로 써요.",
+    "noQuestions": "답하지 못한 질문이 없어요."
+  },
+  "ladder": {
+    "title": "나의 참여 단계",
+    "step": {
+      "like": "좋아요",
+      "impression": "감상 댓글",
+      "info": "정보 댓글",
+      "submit": "작품 등록",
+      "curator": "시민 큐레이터"
+    },
+    "isCurator": "시민 큐레이터예요! 나눠 준 지식이 다른 이용자의 발견이 되고 있어요.",
+    "score": "기여 점수 {score}/{goal}",
+    "next": {
+      "like": "다음: 마음에 드는 작품에 좋아요",
+      "impression": "다음: 감상 댓글 남기기",
+      "info": "다음: 출처와 함께 정보 댓글",
+      "submit": "다음: 소개하고 싶은 작품 등록",
+      "curator": "기여 점수를 모으면 배지를 받아요"
+    },
+    "howTo": "정보 댓글 {info}점 · 방문 후기 {visit}점 · 게시된 등록 작품 {approved}점. 점수가 모이면 '시민 큐레이터' 배지를 자동으로 받아요."
+  },
+  "theme": {
+    "stripTitle": "테마로 따라가기",
+    "count": "작품 {artworks}점 · 기관 {institutions}곳",
+    "label": "공동 테마 큐레이션",
+    "institutions": "이 테마로 기관 {count}곳을 이어서 둘러볼 수 있어요",
+    "inTheme": "테마:"
   }
 }

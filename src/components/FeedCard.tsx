@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-import { MessageCircle, MapPin, Sparkles, ChevronRight } from "lucide-react";
+import { MessageCircle, MapPin, Sparkles, ChevronRight, Footprints } from "lucide-react";
 import LikeButton from "./LikeButton";
 import LinkPending from "./LinkPending";
 import ArtworkImage from "./ArtworkImage";
@@ -23,6 +23,7 @@ export type FeedArtwork = {
   institution: { nameKo: string; nameEn: string | null; region: string; regionEn: string | null; homepage: string };
   likeCount: number;
   commentCount: number;
+  visitCount: number;
   liked: boolean;
   preview: { title: string; body: string; fallback: boolean } | null;
 };
@@ -61,6 +62,12 @@ export default function FeedCard({ a, slot }: { a: FeedArtwork; slot: FeedSlot }
           <Link href={`/artworks/${a.id}#comments`} className="inline-flex items-center gap-1.5">
             <MessageCircle size={20} strokeWidth={1.8} /> {a.commentCount}
           </Link>
+          {/* 방문 후기 수: 다른 이용자의 실제 방문이 새 이용자의 발견으로 이어진다 */}
+          {a.visitCount > 0 && (
+            <Link href={`/artworks/${a.id}#comments`} className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-dan">
+              <Footprints size={14} /> {t("feed.visited", { count: a.visitCount })}
+            </Link>
+          )}
         </div>
 
         <Link href={`/artworks/${a.id}`} className="mt-3 block">

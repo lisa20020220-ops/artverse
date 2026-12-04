@@ -85,6 +85,21 @@ export const institutions = [
     hoursEn: "10:00–18:00. Closed Jan 1, Seollal, Chuseok",
     isRegional: true,
   },
+  {
+    key: "yanggu",
+    nameKo: "박수근미술관",
+    nameEn: "Park Soo Keun Museum",
+    address: "강원 양구군 양구읍 박수근로 265-15",
+    lat: 38.106,
+    lng: 127.989,
+    hours: "09:00–18:00, 월요일 휴관",
+    homepage: "https://www.parksookeun.or.kr",
+    region: "양구",
+    regionEn: "Yanggu",
+    addressEn: "265-15 Parksookeun-ro, Yanggu-eup, Yanggu-gun, Gangwon",
+    hoursEn: "09:00–18:00, closed Mondays",
+    isRegional: true,
+  },
 ] as const;
 
 export type InstitutionKey = (typeof institutions)[number]["key"];
@@ -369,14 +384,38 @@ export const artworks: SeedArtwork[] = [
     mediumEn: "Oil on paper",
     era: "근현대",
     institution: "mmca",
-    copyrightStatus: "protected",
+    // 이중섭은 1956년에 세상을 떠나 저작권 보호 기간이 끝났다 (기획서 Ⅵ-1)
+    copyrightStatus: "expired",
     tags: ["근현대"],
     placeholder: { bg: "#7D3B2A", fg: "#FAF7F0", w: 1000, h: 800 },
     storyKo: [
-      { kind: "behind", title: "[샘플] 왜 이 작품은 이미지가 없나요?", body: "이 작품은 아직 저작권 보호 기간이 끝나지 않았어요. 그래서 ARTVERSE에서는 이미지를 직접 보여 주지 않고, 소장 기관에서 확인하도록 안내해요." },
+      { kind: "behind", title: "[샘플] 근대 작품인데 이미지를 볼 수 있는 이유", body: "이중섭은 1956년에 세상을 떠났어요. 그래서 이 작품은 저작권 보호 기간이 끝나 누구나 이미지를 볼 수 있어요. 같은 근대 화가라도 박수근의 작품은 아직 보호 기간이라 이미지를 보여 주지 않아요." },
       { kind: "artist", title: "[샘플] 소를 사랑한 화가", body: "이중섭은 소를 정말 많이 그렸어요. 힘차게 고개를 든 소는 어려운 시대를 견디는 우리 자신의 모습처럼 읽히기도 해요." },
       { kind: "making", title: "[샘플] 거친 붓질에 담긴 힘", body: "굵고 빠른 붓질로 소의 근육과 움직임을 표현했어요. 가까이서 보면 붓 자국 하나하나가 살아 있는 듯해요.", source: "curated" },
       { kind: "era", title: "[샘플] 전쟁과 피란의 시대", body: "이중섭은 한국전쟁 때 피란을 다니며 가족과 떨어져 지냈어요. 그 시절의 그리움과 힘든 마음이 작품 곳곳에 담겨 있어요.", source: "official" },
+    ],
+  },
+  {
+    key: "parksookeun",
+    titleKo: "아기 업은 소녀",
+    titleEn: "Girl Carrying a Baby",
+    artist: "박수근",
+    artistEn: "Park Soo-keun",
+    year: "1950년대",
+    yearEn: "1950s",
+    medium: "캔버스에 유채",
+    mediumEn: "Oil on canvas",
+    era: "근현대",
+    institution: "yanggu",
+    // 박수근은 1965년에 세상을 떠나 2035년까지 저작권이 보호된다 → 이미지 없이 정보·이야기만 (기획서 Ⅵ-1)
+    copyrightStatus: "protected",
+    tags: ["근현대", "일상", "지역미술관"],
+    placeholder: { bg: "#A89880", fg: "#2B2620", w: 800, h: 1000 },
+    storyKo: [
+      { kind: "behind", title: "[샘플] 왜 이 작품은 이미지가 없나요?", body: "박수근은 1965년에 세상을 떠났어요. 저작권은 작가가 세상을 떠난 뒤 70년 동안 보호되기 때문에, 이 작품은 2035년까지 보호돼요. 그래서 ARTVERSE에서는 이미지 대신 이야기만 전하고, 실제 작품은 미술관에서 만나도록 안내해요." },
+      { kind: "artist", title: "[샘플] 가장 서민적인 화가", body: "박수근은 거창한 영웅 대신 빨래하는 여인, 아이를 업은 소녀, 길가의 노인처럼 평범한 이웃을 그렸어요. 그래서 '서민의 화가'라고 불려요." },
+      { kind: "making", title: "[샘플] 돌처럼 거친 화면", body: "물감을 여러 겹 두껍게 쌓아 화면이 화강암처럼 오돌토돌해요. 가까이서 보면 그림이 아니라 돌에 새긴 것처럼 느껴져요.", source: "curated" },
+      { kind: "era", title: "[샘플] 전쟁 뒤의 가난한 시절", body: "1950년대는 전쟁이 끝난 뒤 모두가 어렵던 때예요. 동생을 업고 집안일을 돕는 소녀의 모습은 그 시절 아이들의 흔한 하루였어요.", source: "official" },
     ],
   },
 ];
@@ -410,3 +449,32 @@ export const saved: Record<UserKey, string[]> = {
   newbie: ["inwang", "sehan"],
   emma: ["wolha"],
 };
+
+// 공동 테마 큐레이션 (기획서 Ⅴ-4): 여러 기관의 작품을 하나의 이야기로 엮는다. 모두 샘플
+export const themes = [
+  {
+    key: "genre",
+    titleKo: "[샘플] 조선의 풍속화 따라가기",
+    titleEn: "[Sample] Following Joseon Genre Paintings",
+    descKo: "씨름판, 서당, 달밤의 데이트까지. 조선 사람들의 하루를 세 기관에 흩어진 그림으로 따라가 봐요.",
+    descEn: "From wrestling matches to a moonlit date — follow a day in Joseon through paintings held by three museums.",
+    items: [
+      { art: "ssireum", noteKo: "낮: 마을 씨름판의 떠들썩한 구경꾼들", noteEn: "Daytime: the noisy crowd at a village wrestling match" },
+      { art: "seodang", noteKo: "낮: 훈장님 앞에서 울고 있는 아이", noteEn: "Daytime: a boy crying in front of his teacher" },
+      { art: "wolha", noteKo: "밤: 달빛 아래 몰래 만난 연인", noteEn: "Night: lovers meeting secretly under the moon" },
+      { art: "chaekgeori", noteKo: "집 안: 책과 복을 바라는 마음", noteEn: "At home: wishing for books and good fortune" },
+    ],
+  },
+  {
+    key: "regional",
+    titleKo: "[샘플] 서울 밖 미술관 여행",
+    titleEn: "[Sample] A Trip to Museums Outside Seoul",
+    descKo: "광주, 전주, 양구. 서울에서 조금 벗어나면 만날 수 있는 작품과 미술관을 소개해요.",
+    descEn: "Gwangju, Jeonju, Yanggu — artworks and museums waiting just outside Seoul.",
+    items: [
+      { art: "heoryeon", noteKo: "광주: 남도의 화가 허련의 산수", noteEn: "Gwangju: landscapes by Heo Ryeon of the south" },
+      { art: "chaekgeori", noteKo: "전주: 이름 없는 화가의 책거리", noteEn: "Jeonju: a chaekgeori by an unknown painter" },
+      { art: "parksookeun", noteKo: "양구: 박수근이 그린 이웃의 얼굴", noteEn: "Yanggu: the neighbors Park Soo-keun painted" },
+    ],
+  },
+] as const;

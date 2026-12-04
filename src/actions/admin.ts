@@ -3,6 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { requireAdmin } from "@/lib/auth";
+import { canonicalArtist } from "@/lib/artists";
+import { refreshCuratorBadge } from "@/lib/curator";
 import { seedDatabase } from "../../prisma/seed-core";
 
 /**
@@ -38,11 +40,15 @@ export async function approveSubmission(submissionId: string, form: FormData) {
     tagNames.map((name) => db.tag.upsert({ where: { nameKo: name }, update: {}, create: { nameKo: name, nameEn: name } })),
   );
 
+  // 작가명 표기 통일 (전거통제): '겸재 정선' → '정선' 처럼 대표 표기로 게시해야 같은 작가의 작품끼리 연결된다
+  const knownArtists = [...new Set((await db.artwork.findMany({ select: { artist: true } })).map((a) => a.artist))];
+  const artist = canonicalArtist(s.artist, knownArtists) ?? s.artist.trim();
+
   const artwork = await db.artwork.create({
     data: {
       titleKo: s.titleKo,
       titleEn: s.titleEn,
-      artist: s.artist,
+      artist,
       year: s.year,
       medium: s.medium,
       era: s.era,
@@ -73,6 +79,8 @@ export async function approveSubmission(submissionId: string, form: FormData) {
   });
 
   await db.artworkSubmission.update({ where: { id: s.id }, data: { status: "approved", adminNote: note, artworkId: artwork.id } });
+  // 게시된 등록 작품은 기여 점수 3점 → 기준을 넘으면 시민 큐레이터 배지
+  await refreshCuratorBadge(db, s.submitterId);
   revalidatePath("/", "layout");
 }
 

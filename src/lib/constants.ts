@@ -16,7 +16,7 @@ export type InfoSource = (typeof INFO_SOURCES)[number];
 export const STORY_KINDS = ["behind", "artist", "making", "era"] as const;
 export type StoryKind = (typeof STORY_KINDS)[number];
 
-export const COMMENT_KINDS = ["impression", "info"] as const;
+export const COMMENT_KINDS = ["impression", "info", "visit"] as const; // 감상 | 정보(출처 필수) | 방문 후기
 export type CommentKind = (typeof COMMENT_KINDS)[number];
 
 export const SUBMISSION_STATUSES = ["pending", "approved", "revision", "rejected"] as const;

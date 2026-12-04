@@ -34,7 +34,8 @@
   "feed": {
     "hidden": "Hidden gem",
     "regional": "Regional museum",
-    "popular": "Popular"
+    "popular": "Popular",
+    "visited": "{count} visited"
   },
   "era": {
     "earlyJoseon": "Early Joseon",
@@ -81,7 +82,9 @@
     "save": "Want to see",
     "saved": "Saved",
     "placeholderSource": "ARTVERSE placeholder image (to be replaced)",
-    "hiddenSource": "Image not shown (copyrighted work)"
+    "hiddenSource": "Image not shown (copyrighted work)",
+    "perspectivesTitle": "New perspectives",
+    "perspectivesDesc": "From users who aren't your friends or who write in another language. New interpretations come from weak ties."
   },
   "source": {
     "official": "Official museum info",
@@ -100,7 +103,10 @@
     "address": "Address",
     "homepage": "Museum website",
     "createMeetup": "Start a 'Go Together' meetup",
-    "openMeetups": "{count} meetups for this work are open"
+    "openMeetups": "{count} meetups for this work are open",
+    "visitedCount": "{count, plural, one {# person has} other {# people have}} seen it in person",
+    "noVisitsYet": "No visit reviews yet",
+    "iVisited": "I've been · Write a review"
   },
   "comment": {
     "impression": "Thoughts",
@@ -121,7 +127,12 @@
       "sourceRequired": "Info comments must include a source.",
       "tooLong": "Please keep it under 500 characters."
     },
-    "kindHelp": "Thoughts share feelings, Info shares facts"
+    "kindHelp": "Impressions share feelings, info shares sourced facts, visits share what you saw in person",
+    "visit": "Visit",
+    "placeholderVisit": "How was it in person? Share what photos can't show",
+    "visitHelp": "Share your experience of seeing it in person. It really helps the next visitor.",
+    "newBadge": "Congrats! Your contributions earned you the 'Citizen Curator' badge.",
+    "aiTranslated": "AI translation"
   },
   "explore": {
     "placeholder": "Search by title, artist, or tag",
@@ -241,7 +252,8 @@
       "capacity": "Choose between 2 and 10 people.",
       "description": "Please write at least 5 characters.",
       "safety": "Please agree to the safety tips."
-    }
+    },
+    "writeReview": "You joined this meetup · Write a visit review"
   },
   "me": {
     "title": "Me",
@@ -326,7 +338,9 @@
       "copyrightStatus": "Please choose a copyright status.",
       "agree": "Please check the final confirmation.",
       "notEditable": "This submission can't be edited now."
-    }
+    },
+    "artistAlias": "Write the artist as “{to}” (“{from}” → “{to}”)",
+    "artistAliasApply": "Apply"
   },
   "submissions": {
     "title": "My submissions",
@@ -384,11 +398,118 @@
     "resetButton": "Reset to original",
     "resetConfirm": "Really reset all data to the original state? This can't be undone.",
     "resetting": "Resetting…",
-    "resetDone": "Data has been reset."
+    "resetDone": "Data has been reset.",
+    "ai": {
+      "title": "AI source check",
+      "warnCount": "{count} to check",
+      "allOk": "Nothing unusual",
+      "note": "AI compared this with institution and artwork data (mock). Final decisions are made by admins.",
+      "f": {
+        "institutionKnown": "The institution is in our list.",
+        "institutionUnknown": "“{name}” is not a registered institution. Approving creates it as 'needs verification'.",
+        "duplicate": "An artwork titled “{title}” is already posted. Check for a duplicate.",
+        "artistAlias": "Standardize artist name: “{from}” → “{to}”. It will be posted with the standard name.",
+        "artistKnown": "The artist name matches existing records.",
+        "artistNew": "“{name}” is a new artist. Please check the spelling.",
+        "modernCopyright": "A modern work was submitted as 'copyright expired'. Check the artist's year of death (protected 70 years after death).",
+        "noImage": "Copyrighted or unverified: it will be posted without an image.",
+        "infoSourceOk": "The information source is specific.",
+        "infoSourceVague": "The information source is vague. A verifiable source like a catalog name or museum website is needed.",
+        "imageSourceVague": "The image source is vague. Images taken from the internet can't be used."
+      }
+    },
+    "insightsTab": "Report"
   },
   "notFound": {
     "title": "Page not found",
     "desc": "It may have moved or been deleted.",
     "home": "Go home"
+  },
+  "docent": {
+    "title": "Ask the AI Docent",
+    "aiLabel": "AI-assisted",
+    "desc": "Answers only from stories reviewed by our team, with the source. If it's not in the stories, it says so.",
+    "thinking": "Looking through the stories…",
+    "basis": "Source card",
+    "noAnswer": "That isn't in the reviewed stories. Try asking other users with an info comment or check with the museum. Your question is passed to our team to improve the story.",
+    "placeholder": "e.g. What does the inscription say?",
+    "ask": "Ask",
+    "suggest": {
+      "behind": "What's the hidden story?",
+      "artist": "Who was the artist?",
+      "making": "How was it made?",
+      "era": "What was the era like?"
+    }
+  },
+  "insightsReport": {
+    "intro": "Real values computed from the demo data: the performance indicators and network centrality analysis offered to institutions as a user response report.",
+    "kpiTitle": "Performance indicators",
+    "kpiNote": "Targets will be set after measuring a baseline in the pilot.",
+    "e": {
+      "access": "Access & interest in Korean art",
+      "participation": "Voluntary information sharing",
+      "exchange": "Exchange around artworks",
+      "global": "Cross-cultural exchange",
+      "visit": "More real visits",
+      "longtail": "Discovering lesser-known works & regional museums"
+    },
+    "m": {
+      "views": "Story views",
+      "avgArtworks": "Avg. artworks viewed per user",
+      "infoComments": "Info comments",
+      "submissions": "Submissions / posted",
+      "friends": "Friendships",
+      "meetups": "Meetups",
+      "foreignUsers": "Foreign-language users",
+      "otherLangComments": "Comments in other languages",
+      "saved": "Saved artworks",
+      "visitReviews": "Visit reviews",
+      "longTail": "Views outside top 10% artworks",
+      "regionalViews": "Views of regional museum works"
+    },
+    "th": {
+      "access": "Theory: structural holes",
+      "participation": "Theory: collective intelligence, participatory culture",
+      "exchange": "Theory: social objects, social capital",
+      "global": "Theory: weak ties",
+      "visit": "Theory: network effects",
+      "longtail": "Theory: long tail, correcting preferential attachment"
+    },
+    "popularTitle": "Popular artworks (likes)",
+    "bridgeTitle": "Bridge artworks (betweenness centrality)",
+    "bridgeDesc": "Artworks connecting users with different tastes. Recommended as material for theme curation or exhibitions.",
+    "hubTitle": "Citizen curator candidates (degree centrality)",
+    "hubDesc": "Users connected to the most artworks through likes and comments.",
+    "degree": "Linked to {count} artworks",
+    "questionsTitle": "Questions the AI docent couldn't answer",
+    "questionsDesc": "Not covered by the reviewed stories. Curators can use them to improve stories.",
+    "noQuestions": "No unanswered questions."
+  },
+  "ladder": {
+    "title": "My participation",
+    "step": {
+      "like": "Like",
+      "impression": "Impression",
+      "info": "Info comment",
+      "submit": "Submit",
+      "curator": "Citizen curator"
+    },
+    "isCurator": "You're a citizen curator! Your knowledge is helping others discover art.",
+    "score": "Contribution {score}/{goal}",
+    "next": {
+      "like": "Next: like an artwork",
+      "impression": "Next: leave an impression",
+      "info": "Next: share info with a source",
+      "submit": "Next: submit an artwork",
+      "curator": "Collect points to get the badge"
+    },
+    "howTo": "Info comment {info} pt · Visit review {visit} pt · Posted submission {approved} pts. Reach the goal to get the 'Citizen curator' badge automatically."
+  },
+  "theme": {
+    "stripTitle": "Follow a theme",
+    "count": "{artworks} artworks · {institutions} museums",
+    "label": "Joint theme curation",
+    "institutions": "This theme connects {count} museums you can visit",
+    "inTheme": "Theme:"
   }
 }

@@ -124,7 +124,14 @@ export default async function MeetupPage({ params }: { params: Promise<{ id: str
 
         <div className="mt-8">
           {isPast ? (
-            <p className="rounded-2xl bg-ink/5 py-4 text-center text-sm font-semibold text-ink-mute">{t("meetup.ended")}</p>
+            joined ? (
+              // 다녀온 모임 → 작품 페이지에 방문 후기를 남기도록 잇는다 (⑤ 방문 → ③ 공유)
+              <Link href={`/artworks/${m.artworkId}#visit-review`} className="block w-full rounded-2xl bg-dan py-4 text-center text-[15px] font-semibold text-paper shadow-sm hover:bg-dan-deep">
+                {t("meetup.writeReview")}
+              </Link>
+            ) : (
+              <p className="rounded-2xl bg-ink/5 py-4 text-center text-sm font-semibold text-ink-mute">{t("meetup.ended")}</p>
+            )
           ) : isHost ? (
             <CancelMeetupButton meetupId={m.id} />
           ) : joined ? (

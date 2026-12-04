@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="800" viewBox="0 0 1000 800">
+  <rect width="100%" height="100%" fill="#7D3B2A"/>
+  <rect x="50" y="40" width="900" height="720" fill="none" stroke="#FAF7F0" stroke-opacity="0.35" stroke-width="2"/>
+  <rect x="65" y="52" width="870" height="696" fill="none" stroke="#FAF7F0" stroke-opacity="0.18" stroke-width="1"/>
+  <g font-family="'Noto Serif KR','AppleMyungjo','Batang','Nanum Myeongjo',serif" fill="#FAF7F0" text-anchor="middle">
+    <text x="500" y="376" font-size="96" font-weight="600" letter-spacing="7.68">황소</text>
+    <text x="500" y="457.6" font-size="30.72" opacity="0.8">이중섭 · 1950년대</text>
+    <text x="500" y="704" font-size="19.200000000000003" opacity="0.6" font-family="sans-serif">자리 표시 이미지 · PLACEHOLDER</text>
+  </g>
+  <g transform="translate(820 96)">
+    <rect x="-33.599999999999994" y="0" width="67.19999999999999" height="67.19999999999999" fill="#C8553D" opacity="0.9"/>
+    <text x="0" y="44.160000000000004" font-size="21.12" fill="#FAF7F0" text-anchor="middle" font-family="sans-serif">샘플</text>
+  </g>
+</svg>
