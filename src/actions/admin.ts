@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { requireAdmin } from "@/lib/auth";
+import { seedDatabase } from "../../prisma/seed-core";
 
 /**
  * 운영진 검수: 승인하면 신청 내용이 Artwork + Story 로 게시되고, 작품에 신청자 이름이 표시된다.
@@ -90,4 +91,11 @@ export async function resolveReport(reportId: string) {
   if (!r) return;
   await db.report.update({ where: { id: reportId }, data: { status: r.status === "open" ? "resolved" : "open" } });
   revalidatePath("/admin");
+}
+
+/** 시연 데이터 초기화: 모든 데이터를 지우고 prisma/seed-data.ts 의 샘플 상태로 되돌린다 (npm run seed 와 같음) */
+export async function resetDemoData() {
+  await requireAdmin();
+  await seedDatabase(db);
+  revalidatePath("/", "layout");
 }

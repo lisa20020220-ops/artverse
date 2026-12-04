@@ -7,3 +7,4 @@ prisma/dev.db-journal
 .env*
 .DS_Store
 /scratch
+!.env.example

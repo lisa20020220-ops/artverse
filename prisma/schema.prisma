@@ -1,13 +1,15 @@
 // ARTVERSE 데이터 모델
-// SQLite는 enum을 쓰지 않고 문자열로 저장한다. 허용 값은 src/lib/constants.ts 의 타입으로 제한한다.
+// 상태 값은 enum 대신 문자열로 저장한다. 허용 값은 src/lib/constants.ts 의 타입으로 제한한다.
+// DB는 PostgreSQL (배포: Vercel + Neon). 접속 주소는 .env 의 DATABASE_URL / DATABASE_URL_UNPOOLED
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = "file:./dev.db"
+  provider  = "postgresql"
+  url       = env("DATABASE_URL") // 연결 풀을 거치는 주소 (앱 실행용)
+  directUrl = env("DATABASE_URL_UNPOOLED") // 직접 연결 주소 (마이그레이션용)
 }
 
 model User {

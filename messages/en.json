@@ -18,7 +18,11 @@
     "title": "Who would you like to be?",
     "desc": "These are demo accounts. Pick one to log in.",
     "admin": "Admin",
-    "foreign": "International user"
+    "foreign": "International user",
+    "passwordPlaceholder": "Admin password",
+    "enter": "Enter",
+    "wrongPassword": "Wrong password.",
+    "adminHint": "The admin account needs a password."
   },
   "home": {
     "title": "Today's stories",
@@ -374,7 +378,13 @@
     "markResolved": "Mark resolved",
     "reopen": "Reopen",
     "goTarget": "View target",
-    "deleted": "Deleted target"
+    "deleted": "Deleted target",
+    "resetTitle": "Reset demo data",
+    "resetDesc": "Restores all data (likes, comments, meetups, submissions…) to the original samples. Everything other users added will be deleted.",
+    "resetButton": "Reset to original",
+    "resetConfirm": "Really reset all data to the original state? This can't be undone.",
+    "resetting": "Resetting…",
+    "resetDone": "Data has been reset."
   },
   "notFound": {
     "title": "Page not found",

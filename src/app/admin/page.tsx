@@ -7,6 +7,7 @@ import { canShowImage } from "@/lib/constants";
 import { resolveReport } from "@/actions/admin";
 import { logout } from "@/actions/session";
 import AdminReviewForm from "@/components/AdminReviewForm";
+import AdminResetButton from "@/components/AdminResetButton";
 import SubmissionStatus from "@/components/SubmissionStatus";
 import { CopyrightBadge } from "@/components/badges";
 
@@ -195,6 +196,8 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           )}
         </section>
       )}
+
+      <AdminResetButton />
     </div>
   );
 }

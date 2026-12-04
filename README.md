@@ -9,60 +9,66 @@
 
 ## 1. 실행 방법
 
-[Node.js](https://nodejs.org) 20 이상이 필요합니다. 외부 서비스 가입이나 API 키는 필요 없습니다.
-터미널에서 이 폴더로 이동한 뒤 차례대로 실행하세요.
+이 앱은 **Vercel**(웹 서버)과 **Neon**(온라인 데이터베이스)에 올려 씁니다. 둘 다 무료 요금제로 충분합니다.
+한 번 설정해 두면 링크만으로 누구나 휴대폰·컴퓨터에서 열 수 있고, GitHub `main`에 코드가 올라갈 때마다 1~2분 뒤 자동으로 반영됩니다.
+
+### 처음 한 번: Vercel에 올리기
+
+1. [vercel.com](https://vercel.com)에 GitHub 계정으로 가입하고, **Add New → Project**에서 `artverse` 저장소를 가져옵니다(Import). GitHub 권한은 이 저장소 하나만 허용하면 됩니다.
+2. 프로젝트 화면 위쪽 **Storage** → **Create Database** → **Neon**을 고릅니다.
+   - 지역(Region)은 **Singapore**를 고르세요. 서버도 싱가포르(`vercel.json`)에 두어 한국에서 가장 빠릅니다.
+   - 만든 뒤 이 프로젝트에 연결(Connect)하면 접속 정보(`DATABASE_URL`, `DATABASE_URL_UNPOOLED`)가 자동으로 들어갑니다.
+3. **Settings → Environment Variables**에서 `ADMIN_PASSWORD`를 추가합니다. 값은 운영진 계정 비밀번호로 쓸 문자열입니다.
+4. **Deployments**에서 가장 최근 배포의 **⋯ → Redeploy**를 누릅니다.
+
+배포할 때마다 자동으로 다음이 실행됩니다 (`npm run vercel-build`).
+
+- 데이터베이스 구조 맞추기 (`prisma migrate deploy`)
+- 데이터베이스가 **비어 있을 때만** 샘플 데이터 넣기 (`prisma/seed-if-empty.ts`). 이용자가 남긴 좋아요·댓글은 배포해도 지워지지 않습니다.
+- 앱 빌드
+
+배포가 끝나면 Vercel이 알려 주는 주소(예: `artverse-xxxx.vercel.app`)를 열면 됩니다.
+휴대폰 화면(폭 390px) 기준으로 디자인되어, 데스크톱에서는 가운데에 모바일 화면처럼 보입니다.
+
+### 데이터를 처음 상태로 되돌리기
+
+모든 사람이 같은 데이터를 봅니다. 시연 전에 좋아요·댓글·모임 등을 처음 상태로 되돌리려면 **운영진으로 로그인 → 검수 화면 맨 아래 '시연 데이터 초기화'**를 누르세요.
+
+### 내 컴퓨터에서 실행하기 (선택)
+
+코드를 고치며 확인할 때만 필요합니다. [Node.js](https://nodejs.org) 20 이상이 필요합니다.
+
+1. `.env.example`을 복사해 `.env`로 저장하고 값을 채웁니다.
+   - `DATABASE_URL`, `DATABASE_URL_UNPOOLED`: Vercel → Storage → Neon 데이터베이스 → `.env.local` 탭에서 복사
+   - `ADMIN_PASSWORD`: Vercel에 넣은 것과 같은 값
+2. 아래 명령을 차례대로 실행합니다.
 
 ```bash
 npm install
 ```
 
 ```bash
-npx prisma migrate dev
-```
-
-```bash
-npm run seed
+npx prisma migrate deploy
 ```
 
 ```bash
 npm run dev
 ```
 
-브라우저에서 http://localhost:3000 을 엽니다. 로그인 화면에서 시연용 계정 하나를 고르면 됩니다.
-휴대폰 화면(폭 390px) 기준으로 디자인되어, 데스크톱에서는 가운데에 모바일 화면처럼 보입니다.
+3. http://localhost:3000 을 엽니다.
 
-### 발표·시연할 때는 '시연 모드'로 (훨씬 빠름)
-
-`npm run dev`는 코드를 고치며 쓰는 개발 모드라서, 화면을 처음 열 때마다 몇 초씩 준비 시간이 걸립니다. 컴퓨터가 느리면 버튼이나 링크가 반응하지 않는 것처럼 보일 수 있습니다.
-시연할 때는 `npm run dev` 대신 아래 명령을 쓰세요. 처음 한 번 1~2분 정도 준비한 뒤에는 모든 화면이 바로 열립니다.
-
-```bash
-npm run demo
-```
-
-코드를 고쳤다면 `npm run demo`를 다시 실행해야 반영됩니다. 터미널 창을 닫으면 앱도 꺼집니다.
-
-### 데이터를 처음 상태로 되돌리기
-
-시연 전에 좋아요·댓글·모임 등을 처음 상태로 되돌리려면 아래 둘 중 하나를 실행하세요.
-
-```bash
-npm run seed
-```
-
-```bash
-npm run reset
-```
-
-`npm run seed`는 데이터만 다시 넣고, `npm run reset`은 데이터베이스를 지우고 새로 만든 뒤 시드까지 넣습니다. 오류가 나면 `npm run reset`을 쓰세요.
+> 내 컴퓨터도 **배포된 사이트와 같은 데이터베이스**를 씁니다. 여기서 누른 좋아요는 웹 주소에서도 보입니다.
+> `npm run seed`(데이터를 샘플 상태로 되돌림)와 `npm run reset`(데이터베이스를 지우고 새로 만듦)도 배포된 사이트의 데이터를 바꾸니 조심하세요.
+> 데이터베이스 구조(`prisma/schema.prisma`)를 바꿀 때는 `npx prisma migrate dev`로 마이그레이션을 만들어 함께 올리면, 다음 배포 때 자동으로 적용됩니다.
 
 ### 자주 생기는 문제
 
 | 증상 | 해결 |
 |---|---|
-| `npx prisma migrate dev`에서 이름을 물어봄 | 그냥 Enter를 누르거나 `npm run reset`을 실행 |
-| 3000번 포트가 이미 사용 중 | `npm run dev -- -p 3001`로 실행하고 http://localhost:3001 접속 |
-| 화면이 이상하거나 데이터가 꼬임 | `npm run reset` 후 `npm run dev` |
+| Vercel 배포가 실패함 | Deployments → 실패한 배포 → Build Logs 확인. `DATABASE_URL`이 없다는 오류면 Storage에서 Neon을 이 프로젝트에 연결했는지 확인 |
+| 운영진 비밀번호가 안 맞음 | `ADMIN_PASSWORD`를 넣거나 바꾼 뒤에는 Redeploy를 해야 반영됨 |
+| 화면이 이상하거나 데이터가 꼬임 | 운영진 → '시연 데이터 초기화' |
+| 내 컴퓨터에서 `Environment variable not found: DATABASE_URL` | `.env` 파일을 만들었는지 확인 (`.env.example`이 아니라 `.env`) |
 
 ---
 
@@ -75,7 +81,7 @@ npm run reset
 | **붓끝여행자** | '시민 큐레이터' 배지 이용자 | 지역 박물관 모임 개설자 |
 | **단원팬** | 일반 이용자 | 초보관람객과 친구, 메시지 대화 있음 |
 | **Emma** | 외국인 유학생 | 영어 화면, 영어 댓글 |
-| **아트버스 운영진** | 운영진 | 로그인하면 검수 화면(`/admin`)으로 이동 |
+| **아트버스 운영진** | 운영진 (비밀번호 필요) | 누르면 비밀번호 칸이 열림. 로그인하면 검수 화면(`/admin`)으로 이동 |
 
 ### 발표용 시연 순서 (예시)
 
@@ -86,7 +92,7 @@ npm run reset
 5. 작품 상세의 '관람 정보' → '함께 보러 가기 모임 만들기' (방문)
 6. 〈황소〉 상세 → 저작권 작품은 이미지 대신 기관 안내가 나오는 것 확인
 7. 내 정보 → 작품 등록 신청
-8. **아트버스 운영진**으로 로그인 → 방금 신청 승인 → 피드에 게시된 것 확인
+8. **아트버스 운영진**으로 로그인(비밀번호) → 방금 신청 승인 → 피드에 게시된 것 확인
 9. **Emma**로 로그인하거나 내 정보에서 English 선택 → 영어 화면 확인
 
 ---
@@ -131,12 +137,12 @@ npm run reset
 ## 5. 샘플 데이터와 저작권
 
 - 작품 세부 정보, 스토리, 전시 일정, 운영 시간, 주소는 **모두 샘플**입니다. 화면에 `[샘플]` 또는 '샘플' 표시가 붙어 있습니다.
-- **내용 고치기**: `prisma/seed-data.ts`를 고친 뒤 `npm run seed`를 실행하세요. 작품·기관·이용자·좋아요가 이 파일에 있고, 댓글·모임·신청은 `prisma/seed.ts`에 있습니다.
+- **내용 고치기**: `prisma/seed-data.ts`를 고쳐 GitHub에 올린 뒤, 운영진 화면에서 '시연 데이터 초기화'를 누르세요. 작품·기관·이용자·좋아요가 이 파일에 있고, 댓글·모임·신청은 `prisma/seed-core.ts`에 있습니다.
 - **작품 이미지**: `public/artworks/`의 파일은 작품명이 적힌 **자리 표시 이미지**입니다. 인터넷 이미지를 가져오거나 링크하지 않습니다.
   - 교체 방법:
     1. 저작권 만료 작품이나 공공누리 이미지를 직접 받아 `public/artworks/`에 넣습니다. (예: `wolha.jpg`)
     2. `prisma/seed-data.ts`에서 그 작품에 `image: { file: "wolha.jpg", source: "간송미술관 제공 (공공누리 제1유형)" },` 한 줄을 넣습니다.
-    3. `npm run seed`를 실행하면 화면에 새 이미지와 출처가 표시됩니다.
+    3. GitHub에 올린 뒤 운영진 화면에서 '시연 데이터 초기화'를 누르면 화면에 새 이미지와 출처가 표시됩니다.
   - 자리 표시 이미지를 다시 만들려면 `npx tsx scripts/make-placeholders.ts`를 실행합니다.
 - **저작권이 있거나 확인 중인 작품**은 이미지를 보여 주지 않고 "이미지는 소장 기관에서 확인하세요" 카드와 기관 링크를 보여 줍니다. (예: 이중섭 〈황소〉)
 - 이용자 신청이 승인된 작품은 처음에는 이미지 없이 게시됩니다. 운영진이 출처를 확인한 이미지를 `public/artworks/`에 넣고 연결해야 이미지가 나옵니다.
@@ -148,20 +154,22 @@ npm run reset
 | 기능 | 지금 | 교체할 곳 |
 |---|---|---|
 | 댓글 번역 | 앞에 `[EN] `/`[KO] `를 붙이는 모의 번역 | `src/lib/translate.ts`의 `translate()` 하나만 바꾸면 됨 |
-| 로그인 | 시드 계정 중 하나를 고르는 시연용 로그인 | `src/lib/auth.ts`, `src/actions/session.ts` |
+| 로그인 | 시드 계정 중 하나를 고르는 시연용 로그인 (운영진만 비밀번호) | `src/lib/auth.ts`, `src/actions/session.ts` |
 | 메시지 실시간 | 4초마다 화면 새로고침 | `src/components/ChatRoom.tsx`의 `POLL_MS` 부분 |
 
 ---
 
 ## 7. 기술 스택과 폴더 구조
 
-Next.js 15 (App Router) · TypeScript · Tailwind CSS · Prisma + SQLite · next-intl (한국어/영어)
+Next.js 15 (App Router) · TypeScript · Tailwind CSS · Prisma + PostgreSQL (Neon) · Vercel 배포 · next-intl (한국어/영어)
 
 ```
 prisma/
   schema.prisma        데이터 모델
   seed-data.ts         샘플 작품·기관·이용자 (여기서 내용 수정)
-  seed.ts              시드 스크립트
+  seed-core.ts         샘플 데이터를 넣는 코드 (npm run seed, 배포, 초기화 버튼이 함께 사용)
+  seed.ts              npm run seed
+  seed-if-empty.ts     배포할 때 DB가 비어 있으면 샘플 넣기
 public/artworks/       작품 자리 표시 이미지 (교체 예정)
 public/avatars/        이용자 프로필 이미지
 messages/              화면 문구 (ko.json, en.json)

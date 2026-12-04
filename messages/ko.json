@@ -18,7 +18,11 @@
     "title": "누구로 둘러볼까요?",
     "desc": "시연용 계정이에요. 하나를 고르면 바로 로그인돼요.",
     "admin": "운영진",
-    "foreign": "외국인 이용자"
+    "foreign": "외국인 이용자",
+    "passwordPlaceholder": "운영진 비밀번호",
+    "enter": "들어가기",
+    "wrongPassword": "비밀번호가 맞지 않아요.",
+    "adminHint": "운영진 계정은 비밀번호가 필요해요."
   },
   "home": {
     "title": "오늘의 이야기",
@@ -374,7 +378,13 @@
     "markResolved": "처리 완료로 표시",
     "reopen": "다시 열기",
     "goTarget": "대상 보기",
-    "deleted": "삭제된 대상"
+    "deleted": "삭제된 대상",
+    "resetTitle": "시연 데이터 초기화",
+    "resetDesc": "좋아요·댓글·모임·신청 등 모든 데이터를 처음 샘플 상태로 되돌려요. 다른 이용자가 남긴 내용도 모두 지워져요.",
+    "resetButton": "처음 상태로 되돌리기",
+    "resetConfirm": "정말 모든 데이터를 처음 상태로 되돌릴까요? 되돌릴 수 없어요.",
+    "resetting": "되돌리는 중…",
+    "resetDone": "처음 상태로 되돌렸어요."
   },
   "notFound": {
     "title": "찾는 화면이 없어요",

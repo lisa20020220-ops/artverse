@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "vercel-build": "prisma migrate deploy && tsx prisma/seed-if-empty.ts && next build",
     "demo": "next build && next start",
     "seed": "tsx prisma/seed.ts",
     "postinstall": "prisma generate",
