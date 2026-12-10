@@ -19,6 +19,8 @@ import VisitInfoBox from "@/components/VisitInfoBox";
 import RelatedArtworks from "@/components/RelatedArtworks";
 import BackButton from "@/components/BackButton";
 import DocentBox from "@/components/DocentBox";
+import { AtelierArtworkLink } from "@/components/atelier/AtelierBanner";
+import { roomOfArtwork } from "@/lib/atelier/rooms";
 import { SampleTag, SourceBadge } from "@/components/badges";
 
 // 이용자 여정 ② 흥미(스토리) → ③ 공유(댓글) → ⑤ 방문(관람 정보)을 한 화면에 잇는다
@@ -182,6 +184,13 @@ export default async function ArtworkPage({ params }: { params: Promise<{ id: st
       {story && (
         <div className="pt-6">
           <DocentBox artworkId={artwork.id} />
+        </div>
+      )}
+
+      {/* 메타버스 전시관에서 이 작품의 숨은 비밀 찾기 */}
+      {roomOfArtwork(artwork.id) && (
+        <div className="pt-6">
+          <AtelierArtworkLink roomId={roomOfArtwork(artwork.id)!} />
         </div>
       )}
 

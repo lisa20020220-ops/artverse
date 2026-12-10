@@ -511,5 +511,107 @@
     "label": "공동 테마 큐레이션",
     "institutions": "이 테마로 기관 {count}곳을 이어서 둘러볼 수 있어요",
     "inTheme": "테마:"
+  },
+  "atelier": {
+    "name": "비하인드 아틀리에",
+    "tagline": "그림 속 숨은 비밀을 찾아 걷는 3D 전시관",
+    "homeBanner": "3D 전시관에 들어가 그림 속 숨은 비밀을 찾아보세요",
+    "homeBannerCta": "입장하기",
+    "fromArtwork": "3D 전시관에서 비밀 찾기",
+    "ticket": {
+      "label": "입장권",
+      "no": "No. {no}",
+      "visitor": "관람객",
+      "stamp": "입장 OK",
+      "enter": "전시관 입장하기",
+      "date": "발급일"
+    },
+    "live": "지금 {count}명 접속 중",
+    "liveNone": "지금은 나 혼자예요. 친구에게 링크를 보내 함께 들어와 보세요!",
+    "roomLive": "{count}명",
+    "avatar": {
+      "title": "내 아바타 꾸미기",
+      "color": "색",
+      "item": "머리 장식",
+      "save": "저장",
+      "saved": "저장했어요",
+      "locked": "잠김",
+      "items": {
+        "beret": "베레모",
+        "gat": "갓",
+        "jokduri": "족두리",
+        "hwagwan": "화관"
+      },
+      "unlock": {
+        "beret": "기본",
+        "gat": "퀴즈 1개 맞히면",
+        "jokduri": "비밀 6개 찾으면",
+        "hwagwan": "비밀 12개 모두 찾으면"
+      }
+    },
+    "rooms": {
+      "title": "전시실",
+      "artworks": "작품 {count}점",
+      "go": "들어가기"
+    },
+    "book": {
+      "open": "비하인드 도감",
+      "title": "비하인드 도감",
+      "progress": "비밀 발견 {n}/{total}",
+      "level": "Lv.{level}",
+      "levelHint": "비밀 4개를 찾을 때마다 레벨이 올라요",
+      "done": "발견 완료!",
+      "unknown": "??? 아직 못 찾은 비밀",
+      "rewards": "보상 장식",
+      "items": "장식",
+      "goRoom": "{room}에서 찾기"
+    },
+    "quiz": {
+      "title": "오늘의 미션 퀴즈",
+      "submit": "정답 확인",
+      "correct": "정답이에요! 🎉",
+      "wrong": "아쉬워요! 정답은 {answer}번이에요.",
+      "allDone": "준비된 퀴즈를 모두 풀었어요. 다음 퀴즈를 기다려 주세요!",
+      "reward": "새 장식 '{item}'이 열렸어요! 로비에서 아바타에 씌워 보세요.",
+      "hint": "답을 모르면 전시실에서 그림을 자세히 살펴보세요."
+    },
+    "room": {
+      "exit": "로비로",
+      "near": "🔍 돋보기로 보기",
+      "chatPlaceholder": "말풍선으로 한마디 (40자)",
+      "send": "보내기",
+      "switch": "다른 전시실",
+      "moveHelp": "방향키·WASD 또는 왼쪽 아래 조이스틱으로 걸어요. 바닥을 눌러도 그쪽으로 걸어가요.",
+      "docentName": "도슨트 해설사",
+      "docentTip": "액자 가까이 가면 돋보기가 나와요. 그림 속 비밀을 찾아보세요!",
+      "me": "나",
+      "loading": "전시관을 준비하고 있어요…",
+      "noWebgl": "이 기기에서는 3D 화면을 열 수 없어요. 도감과 작품 페이지에서 이야기를 볼 수 있어요.",
+      "profile": "프로필 보기",
+      "minimap": "지도"
+    },
+    "inspector": {
+      "found": "{n}/{total} 발견",
+      "tapRing": "그림 위의 반짝이는 원을 눌러 보세요",
+      "placeholderNote": "지금은 자리 표시 이미지라 원의 위치는 대략적이에요. 실제 작품 이미지가 들어오면 정확한 자리로 옮겨요.",
+      "listen": "🎧 도슨트 비화 듣기",
+      "stop": "■ 그만 듣기",
+      "noTts": "이 브라우저는 음성 읽기를 지원하지 않아요.",
+      "reactions": {
+        "funny": "대박 웃겨요",
+        "new": "처음 알았어요",
+        "genius": "천재의 장난이다"
+      },
+      "commentPlaceholder": "이 그림에 대한 감상을 남겨 보세요",
+      "commentSend": "감상 남기기",
+      "commentDone": "감상을 남겼어요. 작품 페이지에서 볼 수 있어요.",
+      "detail": "작품 이야기 전체 보기",
+      "visit": "관람 정보",
+      "protectedTitle": "미술관에서 만나요",
+      "protectedDesc": "저작권 보호 작품이라 이미지를 보여 드릴 수 없어요. 이야기를 읽고, 진짜 작품은 미술관에서 만나 보세요.",
+      "noEggs": "이 작품에는 아직 등록된 비밀이 없어요.",
+      "newItem": "새 장식 '{item}'이 열렸어요!",
+      "close": "닫기"
+    }
   }
 }

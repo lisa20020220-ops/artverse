@@ -4,6 +4,7 @@ import { requireUser } from "@/lib/auth";
 import { mixFeed } from "@/lib/feed";
 import FeedCard, { type FeedArtwork } from "@/components/FeedCard";
 import ThemeStrip from "@/components/ThemeStrip";
+import { AtelierBanner } from "@/components/atelier/AtelierBanner";
 
 // 이용자 여정 ① 발견: 스토리 피드로 작품을 처음 만난다
 export default async function HomePage() {
@@ -56,6 +57,8 @@ export default async function HomePage() {
         <h2 className="mt-1 font-serif text-2xl font-bold">{t("home.title")}</h2>
         <p className="mt-3 rounded-xl bg-hanji/70 px-3.5 py-2.5 text-xs leading-5 text-ink-soft">{t("home.mixNote")}</p>
       </section>
+
+      <AtelierBanner />
 
       <ThemeStrip />
 

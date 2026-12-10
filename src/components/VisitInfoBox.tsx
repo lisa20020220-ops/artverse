@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
 import { Building2, CalendarDays, Clock, MapPin, ExternalLink, UsersRound, Footprints } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { SampleTag } from "./badges";
 import type { ExhibitionState } from "@/lib/exhibition";
 
@@ -20,7 +21,7 @@ export default function VisitInfoBox({ artworkId, institution, exhibition, openM
   const onView = exhibition?.state === "now";
 
   return (
-    <section className="mx-5 overflow-hidden rounded-3xl border border-line bg-white">
+    <section id="visit" className="mx-5 scroll-mt-16 overflow-hidden rounded-3xl border border-line bg-white">
       <div className="flex items-center justify-between bg-ink px-5 py-3.5 text-paper">
         <h2 className="font-serif text-base font-semibold">{t("title")}</h2>
         <span
@@ -107,7 +108,7 @@ export default function VisitInfoBox({ artworkId, institution, exhibition, openM
   );
 }
 
-function Row({ Icon, label, children }: { Icon: React.ElementType; label?: string; children: React.ReactNode }) {
+function Row({ Icon, label, children }: { Icon: LucideIcon; label?: string; children: React.ReactNode }) {
   return (
     <div className="flex gap-3">
       <Icon size={17} className="mt-0.5 shrink-0 text-ink-mute" strokeWidth={1.8} />

@@ -39,6 +39,11 @@ model User {
   submittedArtworks   Artwork[]           @relation("ArtworkSubmitter")
   views               ArtworkView[]
   docentQuestions     DocentQuestion[]
+  discoveries         Discovery[]
+  storyReactions      StoryReaction[]
+  quizAttempts        QuizAttempt[]
+  atelierAvatar       Avatar?
+  presence            Presence?
 }
 
 model Institution {
@@ -95,6 +100,8 @@ model Artwork {
   views       ArtworkView[]
   questions   DocentQuestion[]
   themes      ThemeArtwork[]
+  easterEggs  EasterEgg[]
+  reactions   StoryReaction[]
 }
 
 model Tag {
@@ -343,4 +350,101 @@ model ThemeArtwork {
   artwork   Artwork @relation(fields: [artworkId], references: [id], onDelete: Cascade)
 
   @@id([themeId, artworkId])
+}
+
+// ───────── 비하인드 아틀리에 (메타버스 전시관) ─────────
+
+// 그림 속 이스터에그: 이미지 위 위치(x, y는 0~100%)와 숨은 이야기
+model EasterEgg {
+  id          String      @id
+  artworkId   String
+  order       Int
+  x           Float
+  y           Float
+  titleKo     String
+  titleEn     String?
+  bodyKo      String
+  bodyEn      String?
+  source      String      @default("curated") // official | curated | user
+  isSample    Boolean     @default(true)
+  artwork     Artwork     @relation(fields: [artworkId], references: [id], onDelete: Cascade)
+  discoveries Discovery[]
+}
+
+// 이용자가 찾은 이스터에그 (도감 진행도)
+model Discovery {
+  userId    String
+  eggId     String
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  egg       EasterEgg @relation(fields: [eggId], references: [id], onDelete: Cascade)
+
+  @@id([userId, eggId])
+}
+
+// 공감 리액션: funny(대박 웃겨요) | new(처음 알았어요) | genius(천재의 장난이다)
+model StoryReaction {
+  userId    String
+  artworkId String
+  kind      String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  artwork   Artwork  @relation(fields: [artworkId], references: [id], onDelete: Cascade)
+
+  @@id([userId, artworkId, kind])
+}
+
+// 오늘의 비하인드 퀴즈
+model Quiz {
+  id         String        @id
+  order      Int
+  artworkId  String?
+  questionKo String
+  questionEn String?
+  optionsKo  String[]
+  optionsEn  String[]
+  answer     Int
+  explainKo  String
+  explainEn  String?
+  isSample   Boolean       @default(true)
+  attempts   QuizAttempt[]
+}
+
+model QuizAttempt {
+  userId    String
+  quizId    String
+  choice    Int
+  correct   Boolean
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  quiz      Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
+
+  @@id([userId, quizId])
+}
+
+// 아바타 꾸미기와 입장권 번호
+model Avatar {
+  userId    String   @id
+  ticketNo  Int      @unique @default(autoincrement())
+  color     String
+  item      String   @default("beret")
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// 지금 전시실에 있는 이용자 (1~2초마다 갱신, 오래 갱신이 없으면 나간 것으로 본다)
+model Presence {
+  userId    String    @id
+  room      String
+  x         Float
+  z         Float
+  ry        Float
+  bubble    String?
+  bubbleAt  DateTime?
+  emoji     String?
+  emojiAt   DateTime?
+  updatedAt DateTime  @updatedAt
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([room, updatedAt])
 }

@@ -6,6 +6,7 @@
  */
 import type { PrismaClient } from "@prisma/client";
 import { artworks, institutions, likes, saved, tags, themes, users, type UserKey } from "./seed-data";
+import { easterEggs, quizzes } from "./seed-atelier";
 import { refreshCuratorBadge } from "../src/lib/curator";
 import { canShowImage, HIDDEN_IMAGE_SOURCE, PLACEHOLDER_IMAGE_SOURCE } from "../src/lib/constants";
 
@@ -17,6 +18,13 @@ const d = (s: string) => new Date(s.includes("T") ? `${s}+09:00` : `${s}T00:00:0
 async function reset() {
   // 자식 테이블부터 순서대로 비운다 (한 번에 묶어 보내 온라인 DB에서도 빠르게)
   await db.$transaction([
+    db.presence.deleteMany(),
+    db.avatar.deleteMany(),
+    db.quizAttempt.deleteMany(),
+    db.quiz.deleteMany(),
+    db.discovery.deleteMany(),
+    db.storyReaction.deleteMany(),
+    db.easterEgg.deleteMany(),
     db.docentQuestion.deleteMany(),
     db.artworkView.deleteMany(),
     db.themeArtwork.deleteMany(),
@@ -329,6 +337,47 @@ export async function seedDatabase(client: PrismaClient) {
       { artworkId: A.sehan, userId: U.danwon, question: "그림 값은 얼마야?", answered: false, createdAt: d("2026-12-02T09:00:00") },
     ],
   });
+
+  // ── 비하인드 아틀리에: 이스터에그·퀴즈·샘플 탐험 기록 ──
+  const eggOrder: Record<string, number> = {};
+  const eggIds: string[] = [];
+  await db.easterEgg.createMany({
+    data: easterEggs.map((e, i) => {
+      const order = (eggOrder[e.art] = (eggOrder[e.art] ?? -1) + 1);
+      const id = `egg_${e.art}_${order + 1}`;
+      eggIds.push(id);
+      return { id, artworkId: A[e.art], order, x: e.x, y: e.y, titleKo: e.titleKo, titleEn: e.titleEn, bodyKo: e.bodyKo, bodyEn: e.bodyEn, source: e.source ?? "curated", isSample: true };
+    }),
+  });
+  await db.quiz.createMany({
+    data: quizzes.map((q, i) => ({
+      id: `quiz_${i + 1}`, order: i, artworkId: A[q.art], questionKo: q.questionKo, questionEn: q.questionEn,
+      optionsKo: [...q.optionsKo], optionsEn: [...q.optionsEn], answer: q.answer, explainKo: q.explainKo, explainEn: q.explainEn, isSample: true,
+    })),
+  });
+  // 샘플 이용자 몇 명은 이미 탐험을 해 둔 상태로 둔다 (공감 수·발견 수가 0이 아니게)
+  await db.avatar.createMany({
+    data: [
+      { userId: U.danwon, color: "#232536", item: "gat" },
+      { userId: U.newbie, color: "#FF6B4A", item: "beret" },
+      { userId: U.emma, color: "#4ECDC4", item: "beret" },
+    ],
+  });
+  await db.discovery.createMany({
+    data: [
+      ...eggIds.slice(0, 6).map((eggId) => ({ userId: U.danwon, eggId })),
+      ...eggIds.slice(0, 2).map((eggId) => ({ userId: U.newbie, eggId })),
+    ],
+  });
+  await db.storyReaction.createMany({
+    data: [
+      { userId: U.danwon, artworkId: A.ssireum, kind: "genius" },
+      { userId: U.newbie, artworkId: A.ssireum, kind: "funny" },
+      { userId: U.emma, artworkId: A.ssireum, kind: "new" },
+      { userId: U.newbie, artworkId: A.wolha, kind: "new" },
+    ],
+  });
+  await db.quizAttempt.create({ data: { userId: U.danwon, quizId: "quiz_1", choice: 1, correct: true } });
 
   // ── 시민 큐레이터 배지: 기여 점수가 기준을 넘은 이용자에게 자동으로 준다 ──
   for (const u of users) await refreshCuratorBadge(db, U[u.key]);

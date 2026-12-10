@@ -511,5 +511,107 @@
     "label": "Joint theme curation",
     "institutions": "This theme connects {count} museums you can visit",
     "inTheme": "Theme:"
+  },
+  "atelier": {
+    "name": "Behind Atelier",
+    "tagline": "A 3D gallery where you walk around finding hidden secrets in paintings",
+    "homeBanner": "Step into the 3D gallery and find the secrets hidden in paintings",
+    "homeBannerCta": "Enter",
+    "fromArtwork": "Find secrets in the 3D gallery",
+    "ticket": {
+      "label": "TICKET",
+      "no": "No. {no}",
+      "visitor": "Visitor",
+      "stamp": "ADMIT",
+      "enter": "Enter the gallery",
+      "date": "Issued"
+    },
+    "live": "{count} online now",
+    "liveNone": "It's just you for now. Send the link to a friend and come in together!",
+    "roomLive": "{count} here",
+    "avatar": {
+      "title": "Customize my avatar",
+      "color": "Color",
+      "item": "Headwear",
+      "save": "Save",
+      "saved": "Saved",
+      "locked": "Locked",
+      "items": {
+        "beret": "Beret",
+        "gat": "Gat (hat)",
+        "jokduri": "Jokduri",
+        "hwagwan": "Flower crown"
+      },
+      "unlock": {
+        "beret": "Default",
+        "gat": "Answer 1 quiz right",
+        "jokduri": "Find 6 secrets",
+        "hwagwan": "Find all 12 secrets"
+      }
+    },
+    "rooms": {
+      "title": "Galleries",
+      "artworks": "{count} works",
+      "go": "Enter"
+    },
+    "book": {
+      "open": "Secret Book",
+      "title": "Secret Book",
+      "progress": "Secrets found {n}/{total}",
+      "level": "Lv.{level}",
+      "levelHint": "You level up every 4 secrets",
+      "done": "Complete!",
+      "unknown": "??? Not found yet",
+      "rewards": "Rewards",
+      "items": "Headwear",
+      "goRoom": "Find in {room}"
+    },
+    "quiz": {
+      "title": "Today's mission quiz",
+      "submit": "Check answer",
+      "correct": "Correct! 🎉",
+      "wrong": "So close! The answer is No. {answer}.",
+      "allDone": "You've solved every quiz. Stay tuned for the next one!",
+      "reward": "New headwear “{item}” unlocked! Try it on in the lobby.",
+      "hint": "Not sure? Look closely at the painting in the gallery."
+    },
+    "room": {
+      "exit": "Lobby",
+      "near": "🔍 Take a closer look",
+      "chatPlaceholder": "Say something (40 chars)",
+      "send": "Send",
+      "switch": "Other rooms",
+      "moveHelp": "Walk with arrow keys/WASD or the joystick at bottom left. Tap the floor to walk there.",
+      "docentName": "Docent",
+      "docentTip": "Walk up to a frame and a magnifier appears. Find the hidden secrets!",
+      "me": "Me",
+      "loading": "Preparing the gallery…",
+      "noWebgl": "This device can't show 3D. You can still read the stories in the Secret Book and artwork pages.",
+      "profile": "View profile",
+      "minimap": "Map"
+    },
+    "inspector": {
+      "found": "{n}/{total} found",
+      "tapRing": "Tap the glowing circles on the painting",
+      "placeholderNote": "This is a placeholder image, so circle positions are approximate. They'll move to the right spots once the real image is added.",
+      "listen": "🎧 Listen to the docent",
+      "stop": "■ Stop",
+      "noTts": "This browser doesn't support read-aloud.",
+      "reactions": {
+        "funny": "So funny",
+        "new": "Didn't know that",
+        "genius": "Genius prank"
+      },
+      "commentPlaceholder": "Share what you think of this painting",
+      "commentSend": "Post",
+      "commentDone": "Posted. You can see it on the artwork page.",
+      "detail": "Read the full story",
+      "visit": "Visit info",
+      "protectedTitle": "See it at the museum",
+      "protectedDesc": "This work is under copyright, so we can't show the image. Read the story, then see the real thing at the museum.",
+      "noEggs": "No secrets have been added for this work yet.",
+      "newItem": "New headwear “{item}” unlocked!",
+      "close": "Close"
+    }
   }
 }

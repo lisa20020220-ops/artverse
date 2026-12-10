@@ -11,6 +11,8 @@ export default {
         line: "#E4DDCF",
         dan: { DEFAULT: "#C8553D", soft: "#F6E3DC", deep: "#A3402C" }, // 단청 주홍
         // 정보 출처 배지 색
+        // 비하인드 아틀리에(메타버스 전시관) 전용 색
+        atl: { beige: "#EFECE6", cream: "#F7F4EE", coral: "#FF6B4A", mint: "#4ECDC4", navy: "#232536" },
         src: { official: "#2F5D8A", curated: "#C8553D", user: "#5B7F4B" },
       },
       fontFamily: {

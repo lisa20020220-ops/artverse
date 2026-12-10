@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { BarChart3, Network, Award, MessageCircleQuestion, Heart } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { db } from "@/lib/db";
 import { betweenness, buildGraph, degree, longTailShare, type Edge } from "@/lib/insights";
 import { artworkTitle } from "@/lib/localize";
@@ -157,7 +158,7 @@ export default async function InsightsReport() {
   );
 }
 
-function Card({ Icon, title, desc, children }: { Icon: React.ElementType; title: string; desc?: string; children: React.ReactNode }) {
+function Card({ Icon, title, desc, children }: { Icon: LucideIcon; title: string; desc?: string; children: React.ReactNode }) {
   return (
     <section className="rounded-2xl border border-line bg-white p-4">
       <h2 className="flex items-center gap-1.5 text-sm font-semibold">
