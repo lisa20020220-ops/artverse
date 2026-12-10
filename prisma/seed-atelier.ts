@@ -9,15 +9,15 @@ type Egg = { art: string; x: number; y: number; titleKo: string; titleEn: string
 
 export const easterEggs: Egg[] = [
   {
-    art: "ssireum", x: 76, y: 62,
+    art: "ssireum", x: 74, y: 85,
     titleKo: "[샘플] 구경꾼의 거꾸로 된 손", titleEn: "[Sample] The spectator's backwards hand",
-    bodyKo: "오른쪽 아래 부채를 든 구경꾼의 손을 자세히 보세요! 왼손이 있어야 할 자리에 엄지손가락이 반대로 된 오른손이 그려져 있다는 이야기가 유명해요. 화가의 실수일까요, 일부러 넣은 장난일까요?",
-    bodyEn: "Look closely at the fan-holding spectator at bottom right! Where his left hand should be, a right hand with the thumb reversed is drawn. A mistake, or a deliberate joke?",
+    bodyKo: "오른쪽 아래, 몸을 뒤로 젖히고 앉은 구경꾼의 손을 자세히 보세요! 왼손이 있어야 할 자리에 엄지손가락이 반대로 된 오른손이 그려져 있다는 이야기가 유명해요. 화가의 실수일까요, 일부러 넣은 장난일까요?",
+    bodyEn: "Look closely at the spectator leaning back at bottom right! Where his left hand should be, a right hand with the thumb reversed is drawn. A mistake, or a deliberate joke?",
   },
   {
-    art: "ssireum", x: 52, y: 88,
+    art: "ssireum", x: 16, y: 47,
     titleKo: "[샘플] 혼자 딴 데 보는 엿장수", titleEn: "[Sample] The candy seller looking away",
-    bodyKo: "모두가 씨름판을 보고 있는데 엿장수 소년만 다른 곳을 보고 있어요. 경기보다 장사가 더 궁금했던 걸까요?",
+    bodyKo: "왼쪽에 엿판을 멘 소년을 보세요. 모두가 씨름판을 보는데 이 소년만 다른 곳을 보고 있어요. 경기보다 장사가 더 궁금했던 걸까요?",
     bodyEn: "Everyone watches the match except the young candy seller. Maybe business mattered more than wrestling?",
   },
   {
@@ -27,13 +27,13 @@ export const easterEggs: Egg[] = [
     bodyEn: "Two young monks hide behind the rock at top left, secretly watching — the painting's 'second audience'.",
   },
   {
-    art: "seodang", x: 45, y: 40,
+    art: "seodang", x: 80, y: 60,
     titleKo: "[샘플] 웃음 참는 친구들", titleEn: "[Sample] Friends holding back laughter",
-    bodyKo: "혼나는 친구 옆에서 다른 아이들은 입을 가리고 웃음을 참고 있어요. 지금 교실 풍경과 똑같죠?",
-    bodyEn: "Next to the scolded boy, the others cover their mouths trying not to laugh. Just like a classroom today.",
+    bodyKo: "오른쪽 아이들은 혼나는 친구를 보며 웃음을 참지 못하고 있어요. 지금 교실 풍경과 똑같죠?",
+    bodyEn: "On the right, the other students grin as their friend gets scolded. Just like a classroom today.",
   },
   {
-    art: "seodang", x: 50, y: 70,
+    art: "seodang", x: 32, y: 43,
     titleKo: "[샘플] 눈물 닦는 아이", titleEn: "[Sample] The boy wiping tears",
     bodyKo: "훈장님 앞에 앉은 아이가 눈물을 훔치고 있어요. 숙제를 안 해 왔을까요, 외우기를 틀렸을까요?",
     bodyEn: "The boy in front of the teacher wipes his tears. Forgot his homework, or failed a recitation?",
@@ -57,13 +57,13 @@ export const easterEggs: Egg[] = [
     bodyEn: "She lightly touches the norigae on her skirt string — some say it shows her shyness.",
   },
   {
-    art: "inwang", x: 50, y: 60,
+    art: "inwang", x: 40, y: 58,
     titleKo: "[샘플] 비 갠 뒤의 안개", titleEn: "[Sample] Mist after the rain",
     bodyKo: "산허리에 낀 하얀 안개는 비가 막 그친 뒤의 모습이래요. 그래서 바위가 더 젖은 듯 진하게 보여요.",
     bodyEn: "The white mist around the mountain shows the moment right after rain, which makes the rocks look darker and wet.",
   },
   {
-    art: "sehan", x: 88, y: 84,
+    art: "sehan", x: 83, y: 63,
     titleKo: "[샘플] 오래도록 잊지 말자", titleEn: "[Sample] Let us never forget each other",
     bodyKo: "그림 한쪽에 '오래도록 서로 잊지 말자'는 뜻의 도장이 찍혀 있다고 해요. 귀양 간 스승이 제자에게 보낸 마음이에요.",
     bodyEn: "A seal on the painting is said to mean 'Let us never forget each other' — a message from an exiled teacher to his student.",

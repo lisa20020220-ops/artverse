@@ -56,7 +56,7 @@ export default function Scene(props: Props) {
       {props.others.map((o) => (
         <RemoteAvatar key={o.id} world={props.world} other={o} onPick={props.onPickOther} />
       ))}
-      <group position={[NPC.x, 0, NPC.z]} rotation={[0, Math.PI * 0.8, 0]}>
+      <group position={[NPC.x, 0, NPC.z]} rotation={[0, Math.PI * 0.25, 0]}>
         <AvatarBody color="#232536" item="gat" />
         <Label y={2.35} text={props.npc.name} tone="navy" />
         <Html position={[0, 2.95, 0]} center distanceFactor={16} zIndexRange={[9, 0]} pointerEvents="none">

@@ -9,7 +9,7 @@ export const WALL_H = 4.6;
 export const BOUND_X = ROOM_W / 2 - 0.8;
 export const BOUND_Z = ROOM_D / 2 - 0.8;
 export const SPAWN = { x: 0, z: 5.2 };
-export const NPC = { x: -5.4, z: 1.2 };
+export const NPC = { x: -6.3, z: -4.6 };
 
 export type FrameSlot = { x: number; y: number; z: number; rotY: number; nx: number; nz: number };
 
