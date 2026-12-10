@@ -193,7 +193,7 @@ export const artworks: SeedArtwork[] = [
     institution: "nmk",
     copyrightStatus: "expired",
     tags: ["조선후기", "풍속화", "일상"],
-    image: { file: "ssireum.jpg", source: "이용자 제공 이미지 (소장처·공공누리 유형 확인 중)" },
+    image: { file: "ssireum.jpg", source: "국립중앙박물관 e뮤지엄 제공 (공공누리 제1유형)" },
     placeholder: { bg: "#B9A27A", fg: "#1F1E1C", w: 900, h: 1050 },
     storyKo: [
       { kind: "behind", title: "[샘플] 손이 바뀐 구경꾼을 찾아보세요", body: "그림 오른쪽 아래 구경꾼 중 한 사람은 왼손과 오른손이 뒤바뀌어 그려져 있어요. 실수였는지 일부러 장난을 친 건지는 알 수 없지만, 지금은 이 그림을 보는 사람들의 '숨은그림찾기'가 되었어요." },
@@ -222,7 +222,7 @@ export const artworks: SeedArtwork[] = [
     institution: "nmk",
     copyrightStatus: "expired",
     tags: ["조선후기", "풍속화", "일상"],
-    image: { file: "seodang.jpg", source: "이용자 제공 이미지 (소장처·공공누리 유형 확인 중)" },
+    image: { file: "seodang.jpg", source: "국립중앙박물관 e뮤지엄 제공 (공공누리 제1유형)" },
     placeholder: { bg: "#D8C9A8", fg: "#1F1E1C", w: 900, h: 1050 },
     storyKo: [
       { kind: "behind", title: "[샘플] 울고 있는 아이는 왜 울까?", body: "가운데 아이는 훈장님께 등을 돌린 채 눈물을 닦고 있어요. 외워 오라던 글을 못 외워서 혼난 것으로 보여요. 그런데 주변 친구들은 키득키득 웃고 있죠." },
@@ -245,7 +245,7 @@ export const artworks: SeedArtwork[] = [
     institution: "nmk",
     copyrightStatus: "expired",
     tags: ["조선후기", "산수화", "진경산수", "우정"],
-    image: { file: "inwang.jpg", source: "이용자 제공 이미지 (소장처·공공누리 유형 확인 중)" },
+    image: { file: "inwang.jpg", source: "국립중앙박물관 e뮤지엄 제공 (공공누리 제1유형)" },
     placeholder: { bg: "#3B3F3A", fg: "#EDE6D6", w: 1200, h: 800 },
     storyKo: [
       { kind: "behind", title: "[샘플] 비 갠 뒤, 친구를 위해 그린 산", body: "이 그림은 큰비가 그친 뒤 인왕산의 모습을 담았어요. 정선이 병으로 누운 오랜 친구 이병연이 낫기를 바라며 그렸다는 해석이 널리 알려져 있어요." },
@@ -274,7 +274,7 @@ export const artworks: SeedArtwork[] = [
     institution: "nmk",
     copyrightStatus: "expired",
     tags: ["조선후기", "문인화", "우정"],
-    image: { file: "sehan.jpg", source: "이용자 제공 이미지 (소장처·공공누리 유형 확인 중)" },
+    image: { file: "sehan.jpg", source: "국립중앙박물관 e뮤지엄 제공 (공공누리 제1유형)" },
     placeholder: { bg: "#EAE3D2", fg: "#2B2A27", w: 1200, h: 560 },
     storyKo: [
       { kind: "behind", title: "[샘플] 먼 유배지로 책을 보내 준 제자", body: "김정희는 제주도로 유배를 가 힘든 시간을 보냈어요. 그런데 제자 이상적은 귀한 책을 구해 바다 건너까지 보내 주었죠. 세한도는 그 마음에 대한 고마움을 담은 그림이에요." },
