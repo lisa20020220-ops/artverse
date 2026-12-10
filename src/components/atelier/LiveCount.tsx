@@ -28,7 +28,7 @@ export function useLiveCounts(initial: Counts) {
 export function LivePill({ total }: { total: number }) {
   const t = useTranslations("atelier");
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/70 px-3 py-1 text-xs font-semibold text-atl-navy shadow-sm backdrop-blur">
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/85 px-4 py-2 text-xs font-extrabold text-atl-navy shadow backdrop-blur-md">
       <span className="relative flex h-2 w-2">
         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-atl-mint opacity-75" />
         <span className="relative inline-flex h-2 w-2 rounded-full bg-atl-mint" />

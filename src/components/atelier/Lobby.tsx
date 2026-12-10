@@ -5,6 +5,7 @@ import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowLeft, BookOpen, Lock, Check, DoorOpen } from "lucide-react";
 import AvatarFace from "./AvatarFace";
+import PlazaArt from "./PlazaArt";
 import { LivePill, useLiveCounts } from "./LiveCount";
 import { AVATAR_COLORS, ITEMS, type Item } from "@/lib/atelier/items";
 import { saveAvatar } from "@/actions/atelier";
@@ -36,42 +37,66 @@ export default function Lobby({ nickname, ticketNo, issued, avatar, unlocked, co
     });
 
   return (
-    <div className="px-5 pb-12 pt-4">
-      <div className="flex items-center justify-between">
-        <Link href="/" className="-ml-2 flex h-10 w-10 items-center justify-center rounded-full text-atl-navy" aria-label="ARTVERSE">
-          <ArrowLeft size={20} />
-        </Link>
-        <LivePill total={counts.total} />
+    <div className="pb-24">
+      {/* 광장 배경 (하늘 → 잔디) */}
+      <div className="bg-gradient-to-b from-[#DCEAF2] to-[#D7E4C8] px-5 pt-4">
+        <div className="flex items-center justify-between">
+          <Link href="/" className="-ml-2 flex h-10 w-10 items-center justify-center rounded-full text-atl-navy" aria-label="ARTVERSE">
+            <ArrowLeft size={20} />
+          </Link>
+          <LivePill total={counts.total} />
+        </div>
+        <h1 className="mt-1 font-serif text-[24px] font-bold leading-tight">{t("name")}</h1>
+        <p className="mt-0.5 text-[13px] text-atl-navy/70">{t("tagline")}</p>
+        <div className="-mx-5 mt-2">
+          <PlazaArt />
+        </div>
       </div>
 
-      <h1 className="mt-3 font-serif text-[26px] font-bold leading-tight">{t("name")}</h1>
-      <p className="mt-1 text-sm text-atl-navy/70">{t("tagline")}</p>
-
-      {/* 입장권 카드 */}
-      <section className="relative mt-5 overflow-hidden rounded-[28px] bg-atl-cream shadow-[0_12px_30px_rgba(35,37,54,0.10)]">
-        <div className="flex items-stretch">
-          <div className="flex-1 p-5">
-            <p className="text-[11px] font-bold tracking-[0.2em] text-atl-coral">{t("ticket.label")}</p>
-            <p className="mt-1 font-serif text-lg font-bold">{t("name")}</p>
-            <dl className="mt-4 grid grid-cols-2 gap-y-1 text-xs">
-              <dt className="text-atl-navy/55">{t("ticket.visitor")}</dt>
-              <dd className="font-semibold">{nickname}</dd>
-              <dt className="text-atl-navy/55">{t("ticket.date")}</dt>
-              <dd className="font-semibold">{issued}</dd>
-            </dl>
-            <p className="mt-3 font-mono text-sm font-bold tracking-wider">{t("ticket.no", { no: String(ticketNo).padStart(4, "0") })}</p>
+      <div className="px-5">
+      {/* 모바일 입장권 */}
+      <section className="relative -mt-6 overflow-hidden rounded-[28px] border border-white bg-white shadow-2xl">
+        <div className="bg-atl-coral px-6 py-4 text-white">
+          <span className="text-[10px] font-black uppercase tracking-widest">{t("ticket.label")}</span>
+          <h2 className="mt-0.5 text-lg font-black">{t("ticket.title")}</h2>
+        </div>
+        <div className="relative p-6">
+          <div className="grid grid-cols-2 gap-3 rounded-2xl bg-atl-cream p-4">
+            <div>
+              <span className="text-[10px] font-bold text-stone-400">{t("ticket.number")}</span>
+              <p className="text-sm font-black">{t("ticket.no", { no: String(ticketNo).padStart(4, "0") })}</p>
+            </div>
+            <div>
+              <span className="text-[10px] font-bold text-stone-400">{t("ticket.visitor")}</span>
+              <p className="truncate text-sm font-black text-atl-coral">{nickname}</p>
+            </div>
+            <div className="col-span-2">
+              <span className="text-[10px] font-bold text-stone-400">{t("ticket.date")}</span>
+              <p className="text-sm font-black">{issued}</p>
+            </div>
           </div>
-          {/* 절취선 */}
-          <div className="relative w-0 border-l-2 border-dashed border-atl-navy/15">
-            <span className="absolute -left-3 -top-3 h-6 w-6 rounded-full bg-atl-beige" />
-            <span className="absolute -bottom-3 -left-3 h-6 w-6 rounded-full bg-atl-beige" />
+          <div className="mt-4 flex items-end justify-between">
+            {/* 바코드 (장식) */}
+            <svg width="150" height="34" aria-hidden>
+              {Array.from({ length: 34 }, (_, i) => (
+                <rect key={i} x={i * 4.4} y="0" width={(ticketNo * (i + 3)) % 3 === 0 ? 2.6 : 1.2} height="34" fill="#232536" />
+              ))}
+            </svg>
+            <AvatarFace color={color} item={item} size={52} />
           </div>
-          <div className="relative flex w-[112px] flex-col items-center justify-center p-3">
-            <AvatarFace color={color} item={item} size={72} />
-            <span className="absolute right-2 top-3 rotate-[14deg] rounded-lg border-2 border-atl-coral px-1.5 py-0.5 text-[11px] font-black text-atl-coral opacity-90">
-              {t("ticket.stamp")}
-            </span>
+          {/* 입장 OK 원형 스탬프 */}
+          <div className="absolute bottom-7 right-20 flex h-14 w-14 -rotate-12 flex-col items-center justify-center rounded-full border-2 border-emerald-600 bg-emerald-50/80 text-xs font-black leading-tight text-emerald-700">
+            <span>{t("ticket.stampTop")}</span>
+            <span>{t("ticket.stamp")}</span>
           </div>
+        </div>
+        <div className="px-6 pb-6">
+          <Link
+            href={`/atelier/room/${rooms[0].id}`}
+            className="flex w-full items-center justify-center rounded-2xl bg-atl-coral py-3.5 text-sm font-extrabold text-white shadow-lg"
+          >
+            {t("ticket.enter")}
+          </Link>
         </div>
       </section>
 
@@ -172,12 +197,7 @@ export default function Lobby({ nickname, ticketNo, issued, avatar, unlocked, co
         {counts.total <= 1 && <p className="mt-3 text-center text-xs text-atl-navy/55">{t("liveNone")}</p>}
       </section>
 
-      <Link
-        href={`/atelier/room/${rooms[0].id}`}
-        className="mt-6 flex h-14 w-full items-center justify-center rounded-full bg-atl-coral text-base font-bold text-white shadow-[0_10px_24px_rgba(255,107,74,0.35)]"
-      >
-        {t("ticket.enter")}
-      </Link>
+      </div>
     </div>
   );
 }

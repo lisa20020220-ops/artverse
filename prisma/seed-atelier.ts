@@ -9,10 +9,10 @@ type Egg = { art: string; x: number; y: number; titleKo: string; titleEn: string
 
 export const easterEggs: Egg[] = [
   {
-    art: "ssireum", x: 18, y: 82,
-    titleKo: "[샘플] 손이 바뀐 구경꾼", titleEn: "[Sample] The spectator with swapped hands",
-    bodyKo: "구경꾼 한 사람의 손을 자세히 보세요. 왼손과 오른손이 바뀌어 그려져 있다는 이야기가 유명해요. 화가의 실수일까요, 일부러 넣은 장난일까요?",
-    bodyEn: "Look closely at one spectator's hands. It's famously said the left and right hands are swapped. A mistake, or a deliberate joke?",
+    art: "ssireum", x: 76, y: 62,
+    titleKo: "[샘플] 구경꾼의 거꾸로 된 손", titleEn: "[Sample] The spectator's backwards hand",
+    bodyKo: "오른쪽 아래 부채를 든 구경꾼의 손을 자세히 보세요! 왼손이 있어야 할 자리에 엄지손가락이 반대로 된 오른손이 그려져 있다는 이야기가 유명해요. 화가의 실수일까요, 일부러 넣은 장난일까요?",
+    bodyEn: "Look closely at the fan-holding spectator at bottom right! Where his left hand should be, a right hand with the thumb reversed is drawn. A mistake, or a deliberate joke?",
   },
   {
     art: "ssireum", x: 52, y: 88,
@@ -21,10 +21,10 @@ export const easterEggs: Egg[] = [
     bodyEn: "Everyone watches the match except the young candy seller. Maybe business mattered more than wrestling?",
   },
   {
-    art: "ssireum", x: 50, y: 45, source: "official",
-    titleKo: "[샘플] 누가 넘어갈까?", titleEn: "[Sample] Who's about to fall?",
-    bodyKo: "씨름꾼의 발 모양과 구경꾼들이 몸을 피하는 방향을 보면, 곧 누가 어느 쪽으로 넘어갈지 짐작할 수 있다고 해요.",
-    bodyEn: "From the wrestlers' feet and where the crowd leans away, you can guess who will fall and which way.",
+    art: "danoh", x: 22, y: 30,
+    titleKo: "[샘플] 바위 뒤의 훔쳐보는 소년들", titleEn: "[Sample] The peeking boys behind the rock",
+    bodyKo: "왼쪽 위 바위틈에 동자승 둘이 숨어서 몰래 구경하고 있어요. 그림 속 사람들은 모르는 '두 번째 관람객'이에요.",
+    bodyEn: "Two young monks hide behind the rock at top left, secretly watching — the painting's 'second audience'.",
   },
   {
     art: "seodang", x: 45, y: 40,

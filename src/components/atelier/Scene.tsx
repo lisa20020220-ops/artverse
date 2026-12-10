@@ -201,7 +201,7 @@ function Frame({ index, art, onOpen, protectedLabel }: { index: number; art: Sce
       {/* 나무 액자 테두리 */}
       <mesh position={[0, 0, 0.02]} onClick={click} onPointerOver={() => setHover(true)} onPointerOut={() => setHover(false)}>
         <boxGeometry args={[w + 0.3, h + 0.3, 0.08]} />
-        <meshStandardMaterial color={hover ? "#FF6B4A" : "#5C4128"} />
+        <meshStandardMaterial color={hover ? "#FF6B4A" : "#6E472B"} />
       </mesh>
       <mesh position={[0, 0, 0.065]} onClick={click}>
         <planeGeometry args={[w, h]} />
@@ -226,7 +226,7 @@ function Frame({ index, art, onOpen, protectedLabel }: { index: number; art: Sce
         <button
           type="button"
           onClick={() => onOpen(index)}
-          className="whitespace-nowrap rounded-full bg-atl-navy/90 px-3 py-1.5 text-[12px] font-bold text-white shadow-lg backdrop-blur"
+          className="whitespace-nowrap rounded-full border border-amber-300 bg-amber-100 px-3 py-1 text-[12px] font-black text-amber-900 shadow-sm"
         >
           {art.tag}
         </button>

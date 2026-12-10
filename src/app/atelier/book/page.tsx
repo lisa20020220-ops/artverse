@@ -9,7 +9,11 @@ import { ITEMS, levelOf } from "@/lib/atelier/items";
 import { artworkTitle, pick } from "@/lib/localize";
 import { canShowImage } from "@/lib/constants";
 import AvatarFace from "@/components/atelier/AvatarFace";
+import AtelierNav from "@/components/atelier/AtelierNav";
 import QuizCard from "@/components/atelier/QuizCard";
+import StoryActions from "@/components/atelier/StoryActions";
+import { SampleTag, SourceBadge } from "@/components/badges";
+import { REACTIONS, type ReactionKind } from "@/lib/atelier/items";
 
 export const dynamic = "force-dynamic";
 
@@ -26,7 +30,7 @@ export default async function AtelierBookPage() {
   const [progress, eggs, mine, quizzes, attempts, avatar] = await Promise.all([
     getProgress(user.id),
     db.easterEgg.findMany({ orderBy: [{ artworkId: "asc" }, { order: "asc" }], include: { artwork: true } }),
-    db.discovery.findMany({ where: { userId: user.id }, select: { eggId: true } }),
+    db.discovery.findMany({ where: { userId: user.id }, select: { eggId: true }, orderBy: { createdAt: "desc" } }),
     db.quiz.findMany({ orderBy: { order: "asc" } }),
     db.quizAttempt.findMany({ where: { userId: user.id }, select: { quizId: true } }),
     db.avatar.findUnique({ where: { userId: user.id } }),
@@ -34,6 +38,22 @@ export default async function AtelierBookPage() {
   const found = new Set(mine.map((d) => d.eggId));
   const level = levelOf(progress.discoveries);
   const pct = progress.totalEggs ? Math.round((progress.discoveries / progress.totalEggs) * 100) : 0;
+
+  // 왼쪽(위) 카드: 가장 최근에 찾은 비밀의 작품 (아직 없으면 〈씨름〉)
+  const latestEgg = eggs.find((e) => e.id === mine[0]?.eggId);
+  const featuredArt = latestEgg?.artwork ?? eggs.find((e) => e.artworkId === artworkIdOf("ssireum"))?.artwork ?? eggs[0]?.artwork;
+  const featuredStory = featuredArt
+    ? await db.story.findFirst({ where: { artworkId: featuredArt.id, reviewStatus: "approved", locale: { in: [locale, "ko"] } }, include: { cards: { orderBy: { order: "asc" }, take: 1 } }, orderBy: { locale: locale === "en" ? "asc" : "desc" } })
+    : null;
+  const [reactionRows, myReactionRows] = featuredArt
+    ? await Promise.all([
+        db.storyReaction.groupBy({ by: ["kind"], where: { artworkId: featuredArt.id }, _count: { _all: true } }),
+        db.storyReaction.findMany({ where: { userId: user.id, artworkId: featuredArt.id } }),
+      ])
+    : [[], []];
+  const reactions = Object.fromEntries(REACTIONS.map((k) => [k, reactionRows.find((r) => r.kind === k)?._count._all ?? 0])) as Record<ReactionKind, number>;
+  const featuredCard = featuredStory?.cards[0];
+  const featuredTitle = featuredArt ? artworkTitle(featuredArt, locale).text : "";
 
   // 오늘의 퀴즈: 날짜에 따라 시작 문제를 바꾸고, 이미 푼 문제는 건너뛴다
   const solved = new Set(attempts.map((a) => a.quizId));
@@ -49,13 +69,40 @@ export default async function AtelierBookPage() {
   ).filter((g) => g.art && g.eggs.length);
 
   return (
-    <div className="px-5 pb-12 pt-4">
+    <div className="px-5 pb-24 pt-4">
       <div className="flex items-center justify-between">
         <Link href="/atelier" className="-ml-2 flex h-10 w-10 items-center justify-center rounded-full" aria-label={t("room.exit")}>
           <ArrowLeft size={20} />
         </Link>
       </div>
       <h1 className="mt-2 font-serif text-[24px] font-bold">{t("book.title")}</h1>
+
+      {/* 비하인드 해설 카드 (md 화면 4 왼쪽 카드) */}
+      {featuredArt && (
+        <section className="mt-4 rounded-[24px] bg-white p-5 shadow-[0_8px_24px_rgba(35,37,54,0.08)]">
+          <p className="text-[11px] font-bold text-atl-coral">{latestEgg ? t("book.latest") : t("book.featured")}</p>
+          <p className="mt-1 font-serif text-lg font-bold">{featuredTitle}</p>
+          {(latestEgg || featuredCard) && (
+            <div className="mt-3 rounded-2xl bg-atl-cream p-4">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <SourceBadge source={latestEgg ? latestEgg.source : featuredCard!.source} />
+                {(latestEgg ? latestEgg.isSample : featuredCard!.title.startsWith("[")) && <SampleTag />}
+              </div>
+              <p className="mt-2 text-[14px] font-bold">{latestEgg ? pick(latestEgg.titleKo, latestEgg.titleEn, locale) : featuredCard!.title}</p>
+              <p className="mt-1 text-[13px] leading-relaxed text-atl-navy/80">{latestEgg ? pick(latestEgg.bodyKo, latestEgg.bodyEn, locale) : featuredCard!.body}</p>
+            </div>
+          )}
+          <StoryActions
+            art={{
+              id: featuredArt.id,
+              reactions,
+              myReactions: myReactionRows.map((r) => r.kind as ReactionKind),
+              docentText: latestEgg ? `${featuredTitle}. ${pick(latestEgg.titleKo, latestEgg.titleEn, locale)}. ${pick(latestEgg.bodyKo, latestEgg.bodyEn, locale)}` : featuredCard ? `${featuredTitle}. ${featuredCard.title}. ${featuredCard.body}` : featuredTitle,
+            }}
+            locale={locale}
+          />
+        </section>
+      )}
 
       {/* 진행도 */}
       <section className="mt-4 rounded-[24px] bg-atl-cream p-5 shadow-[0_8px_24px_rgba(35,37,54,0.08)]">
@@ -75,6 +122,7 @@ export default async function AtelierBookPage() {
       {/* 오늘의 퀴즈 */}
       <section className="mt-6">
         <h2 className="text-sm font-bold">{t("quiz.title")}</h2>
+        <p className="mt-0.5 text-xs text-atl-navy/60">{t("quiz.subtitle")}</p>
         <QuizCard
           quiz={
             todays && {
@@ -155,6 +203,7 @@ export default async function AtelierBookPage() {
           })}
         </ul>
       </section>
+      <AtelierNav active="book" />
     </div>
   );
 }

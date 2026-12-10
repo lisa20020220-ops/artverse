@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import type { World } from "@/lib/atelier/world";
 
-const R = 44;
+const R = 36;
 
 /** 화면 왼쪽 아래 가상 조이스틱 (폰에서 걷기). 손을 떼면 멈춘다 */
 export default function Joystick({ world }: { world: World }) {
@@ -36,7 +36,7 @@ export default function Joystick({ world }: { world: World }) {
       ref={base}
       role="application"
       aria-label="joystick"
-      className="relative h-[112px] w-[112px] touch-none select-none rounded-full bg-white/45 shadow-inner ring-1 ring-white/70 backdrop-blur-md"
+      className="relative h-24 w-24 touch-none select-none rounded-full border border-white/30 bg-black/35 backdrop-blur-md"
       onPointerDown={(e) => {
         active.current = e.pointerId;
         e.currentTarget.setPointerCapture(e.pointerId);
@@ -47,9 +47,11 @@ export default function Joystick({ world }: { world: World }) {
       onPointerCancel={end}
     >
       <span
-        className="absolute left-1/2 top-1/2 h-12 w-12 rounded-full bg-atl-navy/85 shadow-lg"
+        className="absolute left-1/2 top-1/2 flex h-11 w-11 items-center justify-center rounded-full bg-white/85 text-lg shadow-lg"
         style={{ transform: `translate(calc(-50% + ${knob.x}px), calc(-50% + ${knob.y}px))` }}
-      />
+      >
+        🕹️
+      </span>
     </div>
   );
 }

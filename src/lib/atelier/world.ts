@@ -13,12 +13,13 @@ export const NPC = { x: -5.4, z: 1.2 };
 
 export type FrameSlot = { x: number; y: number; z: number; rotY: number; nx: number; nz: number };
 
-/** 액자 자리: 정면 벽 2곳 → 왼쪽 벽 → 오른쪽 벽 순서. (nx, nz)는 액자가 바라보는 방향 */
+/** 액자 자리: 정면 벽 2곳 → 왼쪽 벽 → 오른쪽 벽 → 정면 가운데 순서. (nx, nz)는 액자가 바라보는 방향 */
 const SLOTS: FrameSlot[] = [
-  { x: -3.6, y: 2.2, z: -ROOM_D / 2 + 0.06, rotY: 0, nx: 0, nz: 1 },
-  { x: 3.6, y: 2.2, z: -ROOM_D / 2 + 0.06, rotY: 0, nx: 0, nz: 1 },
+  { x: -4.5, y: 2.2, z: -ROOM_D / 2 + 0.06, rotY: 0, nx: 0, nz: 1 },
+  { x: 4.5, y: 2.2, z: -ROOM_D / 2 + 0.06, rotY: 0, nx: 0, nz: 1 },
   { x: -ROOM_W / 2 + 0.06, y: 2.2, z: -0.6, rotY: Math.PI / 2, nx: 1, nz: 0 },
   { x: ROOM_W / 2 - 0.06, y: 2.2, z: -0.6, rotY: -Math.PI / 2, nx: -1, nz: 0 },
+  { x: 0, y: 2.2, z: -ROOM_D / 2 + 0.06, rotY: 0, nx: 0, nz: 1 },
 ];
 
 export const frameSlots = (n: number) => SLOTS.slice(0, n);

@@ -18,10 +18,11 @@ export const ROOMS: RoomDef[] = [
     titleKo: "조선 풍속화의 비밀",
     titleEn: "Secrets of Joseon Genre Painting",
     artworks: [
-      { key: "ssireum", tagKo: "#원조_틀린그림찾기 #손이_바뀐_구경꾼?", tagEn: "#SpotTheDifference #SwappedHands?" },
+      { key: "ssireum", tagKo: "#원조_틀린그림찾기 #오른손이_두개?", tagEn: "#SpotTheDifference #TwoRightHands?" },
       { key: "seodang", tagKo: "#우는_아이 #웃음참기_실패", tagEn: "#CryingBoy #TryingNotToLaugh" },
       { key: "wolha", tagKo: "#달이_이상해 #조선의_밀회", tagEn: "#StrangeMoon #SecretDate" },
       { key: "miindo", tagKo: "#조선의_셀카? #노리개", tagEn: "#JoseonSelfie? #Norigae" },
+      { key: "danoh", tagKo: "#몰래_훔쳐보기 #단오_축제", tagEn: "#SecretPeek #DanoFestival" },
     ],
   },
   {

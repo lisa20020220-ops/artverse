@@ -519,12 +519,15 @@
     "homeBannerCta": "Enter",
     "fromArtwork": "Find secrets in the 3D gallery",
     "ticket": {
-      "label": "TICKET",
+      "label": "ADMIT ONE · DAY PASS",
       "no": "No. {no}",
       "visitor": "Visitor",
-      "stamp": "ADMIT",
-      "enter": "Enter the gallery",
-      "date": "Issued"
+      "stamp": "OK!",
+      "enter": "🎟️ Get ticket & enter the gallery >",
+      "date": "Issued",
+      "title": "Behind Masterpieces Ticket",
+      "number": "Ticket no.",
+      "stampTop": "ADMIT"
     },
     "live": "{count} online now",
     "liveNone": "It's just you for now. Send the link to a friend and come in together!",
@@ -552,11 +555,12 @@
     "rooms": {
       "title": "Galleries",
       "artworks": "{count} works",
-      "go": "Enter"
+      "go": "Enter",
+      "room": "Room {no}"
     },
     "book": {
       "open": "Secret Book",
-      "title": "Secret Book",
+      "title": "My Behind Explorer Book",
       "progress": "Secrets found {n}/{total}",
       "level": "Lv.{level}",
       "levelHint": "You level up every 4 secrets",
@@ -564,16 +568,19 @@
       "unknown": "??? Not found yet",
       "rewards": "Rewards",
       "items": "Headwear",
-      "goRoom": "Find in {room}"
+      "goRoom": "Find in {room}",
+      "latest": "Just discovered",
+      "featured": "Today's behind story"
     },
     "quiz": {
-      "title": "Today's mission quiz",
+      "title": "Today's behind quiz",
       "submit": "Check answer",
       "correct": "Correct! 🎉",
       "wrong": "So close! The answer is No. {answer}.",
       "allDone": "You've solved every quiz. Stay tuned for the next one!",
       "reward": "New headwear “{item}” unlocked! Try it on in the lobby.",
-      "hint": "Not sure? Look closely at the painting in the gallery."
+      "hint": "Not sure? Look closely at the painting in the gallery.",
+      "subtitle": "Solve it to win limited avatar gear!"
     },
     "room": {
       "exit": "Lobby",
@@ -611,7 +618,13 @@
       "protectedDesc": "This work is under copyright, so we can't show the image. Read the story, then see the real thing at the museum.",
       "noEggs": "No secrets have been added for this work yet.",
       "newItem": "New headwear “{item}” unlocked!",
-      "close": "Close"
+      "close": "Close",
+      "eggLabel": "🔍 Easter egg: {title}"
+    },
+    "nav": {
+      "lobby": "Lobby",
+      "room": "Gallery",
+      "book": "Book"
     }
   }
 }

@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useEffect, useRef, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { X, Check, Sparkles } from "lucide-react";
+import { X, Sparkles } from "lucide-react";
 import { SourceBadge, SampleTag, CopyrightBadge } from "@/components/badges";
-import { discoverEgg, setReaction } from "@/actions/atelier";
-import { addComment, type CommentState } from "@/actions/artwork";
-import { REACTIONS, REACTION_EMOJI, type ReactionKind } from "@/lib/atelier/items";
+import { discoverEgg } from "@/actions/atelier";
+import type { ReactionKind } from "@/lib/atelier/items";
+import StoryActions from "./StoryActions";
 
 export type InspectArtwork = {
   id: string;
@@ -40,17 +40,7 @@ type Props = {
 export default function Inspector({ art, found, locale, onFound, onClose }: Props) {
   const t = useTranslations("atelier");
   const [sel, setSel] = useState<string | null>(null);
-  const [reactions, setReactions] = useState(art.reactions);
-  const [mine, setMine] = useState<Set<ReactionKind>>(new Set(art.myReactions));
-  const [speaking, setSpeaking] = useState(false);
   const [, start] = useTransition();
-  const [comment, formAction, posting] = useActionState<CommentState, FormData>(addComment.bind(null, art.id), { ok: false });
-  const formRef = useRef<HTMLFormElement>(null);
-
-  useEffect(() => {
-    if (comment.ok) formRef.current?.reset();
-  }, [comment]);
-  useEffect(() => () => window.speechSynthesis?.cancel(), []);
 
   const selected = art.eggs.find((e) => e.id === sel);
   const nFound = art.eggs.filter((e) => found.has(e.id)).length;
@@ -62,38 +52,6 @@ export default function Inspector({ art, found, locale, onFound, onClose }: Prop
         const r = await discoverEgg(id);
         if (r.ok) onFound(id, r.newItems);
       });
-  };
-
-  const toggle = (k: ReactionKind) => {
-    const on = !mine.has(k);
-    const next = new Set(mine);
-    if (on) next.add(k);
-    else next.delete(k);
-    setMine(next);
-    setReactions((r) => ({ ...r, [k]: r[k] + (on ? 1 : -1) }));
-    start(async () => {
-      const r = await setReaction(art.id, k, on);
-      if (r.ok) setReactions((cur) => ({ ...cur, [k]: r.count }));
-    });
-  };
-
-  // 도슨트 음성: 브라우저에 들어 있는 음성 읽기 기능(무료)을 쓴다
-  // [교체 지점] 더 자연스러운 목소리가 필요하면 유료 음성 합성 API(TTS)로 바꾼다
-  const listen = () => {
-    const synth = window.speechSynthesis;
-    if (!synth) return alert(t("inspector.noTts"));
-    if (speaking) {
-      synth.cancel();
-      setSpeaking(false);
-      return;
-    }
-    const u = new SpeechSynthesisUtterance(art.docentText.replace(/\[(샘플|Sample)\]\s*/g, ""));
-    u.lang = locale === "en" ? "en-US" : "ko-KR";
-    u.rate = 1;
-    u.onend = u.onerror = () => setSpeaking(false);
-    synth.cancel();
-    synth.speak(u);
-    setSpeaking(true);
   };
 
   return (
@@ -120,28 +78,32 @@ export default function Inspector({ art, found, locale, onFound, onClose }: Prop
         <div className="px-5">
           {art.image ? (
             <>
-              <div className="relative overflow-hidden rounded-[20px] bg-atl-beige">
+              <div className="relative overflow-hidden rounded-xl border-8 border-[#6E472B] bg-atl-beige shadow-2xl">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={art.image} alt={art.title} className="block h-auto w-full" />
                 {art.eggs.map((e, i) => {
                   const ok = found.has(e.id);
+                  const active = sel === e.id;
                   return (
                     <button
                       key={e.id}
                       type="button"
                       onClick={() => pickEgg(e.id)}
                       aria-label={ok ? e.title : `${i + 1}`}
-                      className="absolute -translate-x-1/2 -translate-y-1/2"
+                      className={`absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center ${active ? "z-10" : ""}`}
                       style={{ left: `${e.x}%`, top: `${e.y}%` }}
                     >
-                      {ok ? (
-                        <span className={`flex h-9 w-9 items-center justify-center rounded-full bg-atl-mint text-white shadow-lg ring-4 ${sel === e.id ? "ring-white" : "ring-atl-mint/40"}`}>
-                          <Check size={18} strokeWidth={3} />
+                      {/* 원형 돋보기 하이라이트 링 */}
+                      <span
+                        className={`block rounded-full border-4 border-white backdrop-brightness-110 ${
+                          ok ? "h-10 w-10 bg-atl-mint/60 ring-4 ring-atl-mint/60" : "h-16 w-16 animate-pulse bg-white/15 shadow-xl ring-4 ring-atl-coral/70"
+                        }`}
+                      />
+                      {active && (
+                        <span className={`absolute top-full mt-2 whitespace-nowrap rounded-full border ${e.x > 60 ? "right-0" : e.x < 40 ? "left-0" : "left-1/2 -translate-x-1/2"}`}>
+                        <span className="block rounded-full border border-stone-200 bg-white px-3.5 py-1.5 text-xs font-black text-atl-navy shadow-lg">
+                          {t("inspector.eggLabel", { title: e.title.replace(/^\[(샘플|Sample)\]\s*/, "") })}
                         </span>
-                      ) : (
-                        <span className="relative flex h-11 w-11 items-center justify-center">
-                          <span className="absolute inset-0 animate-ping rounded-full border-[3px] border-atl-coral opacity-70" />
-                          <span className="relative flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-atl-coral bg-white/40 text-lg backdrop-blur-[1px]">🔍</span>
                         </span>
                       )}
                     </button>
@@ -189,53 +151,7 @@ export default function Inspector({ art, found, locale, onFound, onClose }: Prop
             art.image && <p className="mt-4 text-xs text-atl-navy/55">{t("inspector.noEggs")}</p>
           )}
 
-          <button
-            type="button"
-            onClick={listen}
-            className={`mt-4 flex h-11 w-full items-center justify-center rounded-full text-sm font-bold ${speaking ? "bg-atl-navy text-white" : "bg-atl-mint text-atl-navy"}`}
-          >
-            {speaking ? t("inspector.stop") : t("inspector.listen")}
-          </button>
-
-          {/* 공감 리액션 */}
-          <div className="mt-3 flex flex-wrap gap-2">
-            {REACTIONS.map((k) => (
-              <button
-                key={k}
-                type="button"
-                onClick={() => toggle(k)}
-                aria-pressed={mine.has(k)}
-                className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-bold ${mine.has(k) ? "bg-atl-coral text-white" : "bg-white text-atl-navy ring-1 ring-atl-navy/10"}`}
-              >
-                {REACTION_EMOJI[k]} {t(`inspector.reactions.${k}`)} <span className="opacity-70">{reactions[k]}</span>
-              </button>
-            ))}
-          </div>
-
-          {/* 감상 남기기 (작품 페이지 댓글과 같은 곳에 저장된다) */}
-          <form ref={formRef} action={formAction} className="mt-4 flex gap-2">
-            <input type="hidden" name="kind" value="impression" />
-            <input
-              name="body"
-              maxLength={500}
-              required
-              placeholder={t("inspector.commentPlaceholder")}
-              className="h-11 min-w-0 flex-1 rounded-full border border-atl-navy/10 bg-white px-4 text-sm text-atl-navy outline-none focus:border-atl-coral"
-            />
-            <button type="submit" disabled={posting} className="h-11 shrink-0 rounded-full bg-atl-navy px-4 text-sm font-bold text-white disabled:opacity-50">
-              {t("inspector.commentSend")}
-            </button>
-          </form>
-          {comment.ok && <p className="mt-1.5 text-xs text-atl-navy/60">{t("inspector.commentDone")}</p>}
-
-          <div className="mt-4 grid grid-cols-2 gap-2">
-            <Link href={`/artworks/${art.id}`} className="flex h-11 items-center justify-center rounded-full bg-white text-xs font-bold text-atl-navy ring-1 ring-atl-navy/10">
-              {t("inspector.detail")}
-            </Link>
-            <Link href={`/artworks/${art.id}#visit`} className="flex h-11 items-center justify-center rounded-full bg-atl-coral text-xs font-bold text-white">
-              {t("inspector.visit")}
-            </Link>
-          </div>
+          <StoryActions art={art} locale={locale} />
         </div>
       </div>
     </div>

@@ -519,12 +519,15 @@
     "homeBannerCta": "입장하기",
     "fromArtwork": "3D 전시관에서 비밀 찾기",
     "ticket": {
-      "label": "입장권",
+      "label": "ADMIT ONE · 일일권",
       "no": "No. {no}",
       "visitor": "관람객",
-      "stamp": "입장 OK",
-      "enter": "전시관 입장하기",
-      "date": "발급일"
+      "stamp": "OK!",
+      "enter": "🎟️ 입장권 받고 갤러리 입장하기 >",
+      "date": "발급일",
+      "title": "비하인드 명화 탐험 입장권",
+      "number": "입장 번호",
+      "stampTop": "입장"
     },
     "live": "지금 {count}명 접속 중",
     "liveNone": "지금은 나 혼자예요. 친구에게 링크를 보내 함께 들어와 보세요!",
@@ -552,11 +555,12 @@
     "rooms": {
       "title": "전시실",
       "artworks": "작품 {count}점",
-      "go": "들어가기"
+      "go": "들어가기",
+      "room": "제{no}전시실"
     },
     "book": {
       "open": "비하인드 도감",
-      "title": "비하인드 도감",
+      "title": "나의 비하인드 탐험 도감",
       "progress": "비밀 발견 {n}/{total}",
       "level": "Lv.{level}",
       "levelHint": "비밀 4개를 찾을 때마다 레벨이 올라요",
@@ -564,16 +568,19 @@
       "unknown": "??? 아직 못 찾은 비밀",
       "rewards": "보상 장식",
       "items": "장식",
-      "goRoom": "{room}에서 찾기"
+      "goRoom": "{room}에서 찾기",
+      "latest": "방금 찾은 비하인드",
+      "featured": "오늘의 비하인드"
     },
     "quiz": {
-      "title": "오늘의 미션 퀴즈",
+      "title": "오늘의 비하인드 퀴즈",
       "submit": "정답 확인",
       "correct": "정답이에요! 🎉",
       "wrong": "아쉬워요! 정답은 {answer}번이에요.",
       "allDone": "준비된 퀴즈를 모두 풀었어요. 다음 퀴즈를 기다려 주세요!",
       "reward": "새 장식 '{item}'이 열렸어요! 로비에서 아바타에 씌워 보세요.",
-      "hint": "답을 모르면 전시실에서 그림을 자세히 살펴보세요."
+      "hint": "답을 모르면 전시실에서 그림을 자세히 살펴보세요.",
+      "subtitle": "퀴즈 풀고 한정 아바타 획득!"
     },
     "room": {
       "exit": "로비로",
@@ -611,7 +618,13 @@
       "protectedDesc": "저작권 보호 작품이라 이미지를 보여 드릴 수 없어요. 이야기를 읽고, 진짜 작품은 미술관에서 만나 보세요.",
       "noEggs": "이 작품에는 아직 등록된 비밀이 없어요.",
       "newItem": "새 장식 '{item}'이 열렸어요!",
-      "close": "닫기"
+      "close": "닫기",
+      "eggLabel": "🔍 이스터에그: {title}"
+    },
+    "nav": {
+      "lobby": "로비",
+      "room": "전시실",
+      "book": "도감"
     }
   }
 }

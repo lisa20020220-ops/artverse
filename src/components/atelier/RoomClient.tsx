@@ -191,67 +191,65 @@ export default function RoomClient({ room, rooms, me, artworks, found: initialFo
       ) : null}
       {webgl === null && <p className="absolute inset-0 flex items-center justify-center text-sm text-atl-navy/60">{t("room.loading")}</p>}
 
-      {/* 위쪽: 나가기 · 전시실 이름 · 미니맵 */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-2 p-3">
-        <div className="pointer-events-auto flex flex-col items-start gap-2">
-          <div className="flex items-center gap-2">
-            <Link href="/atelier" aria-label={t("room.exit")} className="flex h-10 w-10 items-center justify-center rounded-full bg-white/75 shadow-sm backdrop-blur-md">
-              <ArrowLeft size={18} />
-            </Link>
+      {/* 위쪽 HUD (md 화면 2): 가운데 위 전시실 이름 · 왼쪽 위 미니맵 · 오른쪽 나가기/도감 */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 p-3 sm:p-4">
+        <div className="flex justify-center">
+          <div className="pointer-events-auto relative">
             <button
               type="button"
               onClick={() => setShowRooms((v) => !v)}
-              className="max-w-[calc(100vw-190px)] truncate rounded-full bg-white/75 px-4 py-2 text-left text-[13px] font-bold shadow-sm backdrop-blur-md"
+              className="max-w-[calc(100vw-32px)] truncate rounded-full bg-black/55 px-5 py-1.5 text-xs font-extrabold text-white backdrop-blur-md"
             >
-              {t("rooms.title")} {room.no} · {room.title}
+              {t("rooms.room", { no: room.no })} - {room.title} ▾
             </button>
+            {showRooms && (
+              <ul className="absolute left-1/2 top-9 w-[260px] -translate-x-1/2 overflow-hidden rounded-[20px] bg-black/70 text-white shadow-lg backdrop-blur-md">
+                {rooms.map((r) => (
+                  <li key={r.id}>
+                    <Link href={`/atelier/room/${r.id}`} className={`block px-4 py-3 text-[13px] font-semibold ${r.id === room.id ? "text-atl-coral" : ""}`}>
+                      {t("rooms.room", { no: r.no })} - {r.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
-          {showRooms && (
-            <ul className="w-[260px] overflow-hidden rounded-[20px] bg-white/90 shadow-lg backdrop-blur-md">
-              {rooms.map((r) => (
-                <li key={r.id}>
-                  <Link
-                    href={`/atelier/room/${r.id}`}
-                    className={`block px-4 py-3 text-[13px] font-semibold ${r.id === room.id ? "bg-atl-coral/10 text-atl-coral" : ""}`}
-                  >
-                    {r.no}. {r.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-          <span className="inline-flex items-center gap-1 rounded-full bg-white/75 px-3 py-1 text-[11px] font-bold shadow-sm backdrop-blur-md">
-            <Users size={12} /> {t("live", { count: others.length + 1 })}
-          </span>
         </div>
-        <div className="pointer-events-auto flex shrink-0 flex-col items-end gap-2">
-          <div className="rounded-[16px] bg-white/75 p-1.5 shadow-sm backdrop-blur-md" aria-label={t("room.minimap")}>
-            <svg width="104" height="91" viewBox="0 0 104 91" className="block">
-              <rect x="0.5" y="0.5" width="103" height="90" rx="8" fill="#F7F4EE" stroke="#232536" strokeOpacity="0.15" />
-              {slots.map((s, i) => (
-                <rect
-                  key={i}
-                  x={mx(s.x) - (s.nz ? 8 : 2)}
-                  y={mz(s.z) - (s.nz ? 2 : 8)}
-                  width={s.nz ? 16 : 4}
-                  height={s.nz ? 4 : 16}
-                  rx="1.5"
-                  fill={artworks[i] && artworks[i].eggs.every((e) => found.has(e.id)) && artworks[i].eggs.length ? "#4ECDC4" : "#8B6B4A"}
-                />
-              ))}
-              <circle cx={mx(NPC.x)} cy={mz(NPC.z)} r="3" fill="#232536" />
-              {mini.others.map((o, i) => (
-                <circle key={i} cx={mx(o.x)} cy={mz(o.z)} r="3.2" fill="#4ECDC4" stroke="#fff" strokeWidth="1" />
-              ))}
-              <circle cx={mx(mini.x)} cy={mz(mini.z)} r="4" fill="#FF6B4A" stroke="#fff" strokeWidth="1.5" />
-            </svg>
+        <div className="mt-2 flex items-start justify-between gap-2 sm:absolute sm:inset-x-4 sm:top-4 sm:mt-0">
+          <div className="pointer-events-auto flex flex-col items-start gap-2">
+            <div className="h-24 w-36 rounded-2xl border border-white/30 bg-black/45 p-2 backdrop-blur-md" aria-label={t("room.minimap")}>
+              <svg viewBox="0 0 104 91" preserveAspectRatio="none" className="block h-full w-full">
+                <rect x="0.5" y="0.5" width="103" height="90" rx="4" fill="none" stroke="#FFFFFF" strokeOpacity="0.5" />
+                {slots.map((s, i) => (
+                  <rect
+                    key={i}
+                    x={mx(s.x) - (s.nz ? 8 : 2)}
+                    y={mz(s.z) - (s.nz ? 2 : 8)}
+                    width={s.nz ? 16 : 4}
+                    height={s.nz ? 4 : 16}
+                    rx="1.5"
+                    fill={artworks[i] && artworks[i].eggs.every((e) => found.has(e.id)) && artworks[i].eggs.length ? "#4ECDC4" : "#E8D9C0"}
+                  />
+                ))}
+                <circle cx={mx(NPC.x)} cy={mz(NPC.z)} r="3" fill="#F2B84B" />
+                {mini.others.map((o, i) => (
+                  <circle key={i} cx={mx(o.x)} cy={mz(o.z)} r="3.2" fill="#4ECDC4" />
+                ))}
+                <circle cx={mx(mini.x)} cy={mz(mini.z)} r="4.5" fill="#FFFFFF" stroke="#FF6B4A" strokeWidth="2.5" />
+              </svg>
+            </div>
+            <span className="inline-flex items-center gap-1 rounded-full bg-black/45 px-3 py-1 text-[11px] font-bold text-white backdrop-blur-md">
+              <Users size={12} /> {t("live", { count: others.length + 1 })}
+            </span>
           </div>
-          <Link
-            href="/atelier/book"
-            className="inline-flex items-center gap-1 rounded-full bg-atl-navy px-3 py-2 text-[12px] font-bold text-white shadow-md"
-          >
-            <BookOpen size={14} /> {found.size}/{totalEggs}
-          </Link>
+          <div className="pointer-events-auto flex shrink-0 flex-col items-end gap-2">
+            <Link href="/atelier" aria-label={t("room.exit")} className="flex h-10 w-10 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-md">
+              <ArrowLeft size={18} />
+            </Link>
+            <Link href="/atelier/book" className="inline-flex items-center gap-1 rounded-full bg-black/45 px-3 py-2 text-[12px] font-bold text-white backdrop-blur-md">
+              <BookOpen size={14} /> {found.size}/{totalEggs}
+            </Link>
+          </div>
         </div>
       </div>
 
@@ -283,15 +281,15 @@ export default function RoomClient({ room, rooms, me, artworks, found: initialFo
         <div className="absolute left-1/2 top-1/3 z-[80] -translate-x-1/2 rounded-2xl bg-atl-navy px-5 py-3 text-center text-sm font-bold text-white shadow-xl">{toast}</div>
       )}
 
-      {/* 아래쪽: 조이스틱 · 이모지 · 말풍선 입력 */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 p-3 pb-[max(12px,env(safe-area-inset-bottom))]">
-        <div className="flex items-end justify-between gap-3">
+      {/* 아래쪽 HUD: 왼쪽 아래 조이스틱 · 아래 가운데 이모지 바 · 말풍선 입력 */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 p-3 pb-[max(12px,env(safe-area-inset-bottom))] sm:px-5">
+        <div className="relative flex items-end justify-between gap-3">
           <div className="pointer-events-auto">
             <Joystick world={world} />
           </div>
-          <div className="pointer-events-auto flex flex-col gap-1.5 rounded-full bg-white/70 p-1.5 shadow-sm backdrop-blur-md">
+          <div className="pointer-events-auto flex gap-1 rounded-full bg-black/50 px-3 py-1.5 backdrop-blur-md sm:absolute sm:bottom-0 sm:left-1/2 sm:-translate-x-1/2">
             {EMOJIS.map((e) => (
-              <button key={e} type="button" onClick={() => sendEmoji(e)} className="flex h-10 w-10 items-center justify-center rounded-full text-xl active:scale-90">
+              <button key={e} type="button" onClick={() => sendEmoji(e)} className="flex h-9 w-9 items-center justify-center rounded-full text-lg active:scale-90">
                 {e}
               </button>
             ))}
